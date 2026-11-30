@@ -9,7 +9,7 @@ dag:
     LOG_LEVEL: "INFO"
     LOAD_MODE: "athena_iceberg"
     PIPELINE_AWS_REGION: "eu-west-2"
-    ATHENA_WORK_GROUP: "laa"
+    ATHENA_WORK_GROUP: "laa-pda"
     DATABASE_NAME: "pda-raw"
     CACHE_ENABLED: "false"
     CACHE_BACKEND: "none"
