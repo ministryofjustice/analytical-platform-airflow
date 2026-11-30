@@ -18,10 +18,11 @@ iam:
     - alpha-search-legal-aid-test/*
 
 maintainers:
-  - nina-knowles-justice
   - dami-moj
   - jh-justice-dev
   - sathyareddy-justice
+  - jfjb-justice
+  - mo-justice
 
 secrets:
   - source-request-bucket
