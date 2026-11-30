@@ -9,7 +9,7 @@ try:
         DayWindow,
         PartitionedAssetTimetable,
         RollupMapper,
-        StartOfHourMapper,
+        StartOfDayMapper,
         WaitForAll,
     )
 
@@ -20,7 +20,7 @@ try:
     ASSET_SCHEDULE = PartitionedAssetTimetable(
         assets=HOURLY,
         default_partition_mapper=RollupMapper(
-            upstream_mapper=StartOfHourMapper(),
+            upstream_mapper=StartOfDayMapper(),
             window=DayWindow(),
             wait_policy=WaitForAll(),
         ),
