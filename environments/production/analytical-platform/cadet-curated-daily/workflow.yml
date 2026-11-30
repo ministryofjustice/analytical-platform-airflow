@@ -10,7 +10,7 @@ dag:
     DBT_PROJECT: mojap_derived_tables
     WORKFLOW_NAME: deploy-curated-daily
     DBT_SELECT_CRITERIA: tag:oasys_only
-    BRANCH: main
+    BRANCH: temp-main-copy
     MODE: build
     THREAD_COUNT: 10
 
