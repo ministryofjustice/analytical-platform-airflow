@@ -33,7 +33,7 @@ except ImportError:
 from data_platform.standard_operator import DataPlatformStandardOperator
 
 REPOSITORY_NAME = "moj-analytical-services/airflow-3-feature-test-hitl"
-REPOSITORY_TAG = "0.0.5"
+REPOSITORY_TAG = "0.0.6"
 PROJECT = "data-platform"
 WORKFLOW = "example-partition-rollup-consumer"
 ENVIRONMENT = "data-platform-test"
