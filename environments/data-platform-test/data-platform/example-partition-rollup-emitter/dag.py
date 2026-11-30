@@ -42,4 +42,3 @@ with DAG(
             print(f"emitted {key}")
 
     emit()
-    
