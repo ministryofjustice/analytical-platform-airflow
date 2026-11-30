@@ -1,13 +1,13 @@
 ---
 dag:
-  repository: moj-analytical-services/airflow-file
-  tag: v1.5.2
+  repository: moj-analytical-services/moj-data-loader
+  tag: v2.2.2
   schedule: "45 */6 * * *"
   is_paused_upon_creation: true
   env_vars:
-    AFFILE_ALLOW_PROD: "true"
-    AFFILE_ENV: "prod"
-    AFFILE_SCHEMA_CONTRACT: "freeze"
+    MODAL_ALLOW_PROD: "true"
+    MODAL_ENV: "prod"
+    MODAL_SCHEMA_CONTRACT: "freeze"
     AWS_DEFAULT_REGION: "eu-west-1"
     AWS_ATHENA_QUERY_EXTRACT_REGION: "eu-west-1"
     AWS_DEFAULT_EXTRACT_REGION: "eu-west-1"
@@ -18,18 +18,17 @@ dag:
   tasks:
     load-fieldglass__all_work_orders:
       env_vars:
-        AFFILE_PIPELINE_NAME: "fieldglass__all_work_orders"
+        MODAL_PIPELINE_NAME: "fieldglass__all_work_orders"
     load-sop__fieldglass__rolling_prev_month_timesheets:
       env_vars:
-        AFFILE_PIPELINE_NAME: "fieldglass__rolling_prev_month_timesheets"
+        MODAL_PIPELINE_NAME: "fieldglass__rolling_prev_month_timesheets"
 
 iam:
   athena: write
   glue: true
 
   s3_read_only:
-    - mojap-land/corporate/report_extractor_prod/fieldglass/*
-    - mojap-land-preprod/corporate/report_extractor/fieldglass/*
+    - s3://mojap-land/corporate/report_extractor_prod/fieldglass/*
 
   s3_read_write:
     - mojap-processed/domain__hr/env__prod/corporate_fieldglass/*
