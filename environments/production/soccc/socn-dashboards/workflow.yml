@@ -159,6 +159,11 @@ iam:
     # Manage Offences
     - alpha-mojap-ccde/manage_offences/*
 
+secrets:
+  - azure-tenant-id
+  - azure-client-id
+  - azure-client-secret
+
 maintainers:
   - DavePassey
 
