@@ -1,8 +1,8 @@
 ---
 dag:
   repository: moj-analytical-services/laa-provider-details-etl
-  tag: 3.0.2-alpha
-  retries: 1
+  tag: 3.1.0-test
+  retries: 0
   retry_delay: 150
   env_vars:
     ENVIRONMENT: "dev"
@@ -17,7 +17,9 @@ dag:
     DISABLE_COMPRESSION: "true"
     DLTHUB_TELEMETRY: "false"
     API_REQUEST_TIMEOUT: "30"
-    API_MAX_RETRIES: "2"
+    API_MAX_RETRIES: "1"
+    API_RATE_LIMIT_RPS: "10"
+    API_RATE_LIMIT_RPM: "100"
     DEPENDENCY_BATCH_SIZE: "100"
     API_BASE_URL: >-
       https://laa-provider-details-api-uat.apps.live.cloud-platform.service.justice.gov.uk/
@@ -42,6 +44,10 @@ dag:
         ATHENA_SOURCE_DATABASE: "data-claims"
         ATHENA_SOURCE_TABLE: "submission"
         ATHENA_SOURCE_COLUMNS: "officeCode=office_account_number"
+        ATHENA_SOURCE_OUTPUT_LOCATION: >-
+          s3://aws-athena-query-results-766696030771-eu-west-2-an/athena-results/airflow_pda/
+        ATHENA_SOURCE_ALLOWED_OUTPUT_LOCATION: >-
+          s3://aws-athena-query-results-766696030771-eu-west-2-an/athena-results/airflow_pda/
 
 iam:
   external_role: arn:aws:iam::766696030771:role/airflow_pda
