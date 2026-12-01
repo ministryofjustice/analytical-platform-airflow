@@ -1,7 +1,7 @@
 ---
 dag:
   repository: moj-analytical-services/airflow-sdp-extraction
-  tag: v4.3.9
+  tag: v4.3.10
   retries: 0
   hmcts_sdp_networking: true
   is_paused_upon_creation: true
