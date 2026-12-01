@@ -1,17 +1,18 @@
 ---
 dag:
   repository: moj-analytical-services/airflow-sdp-extraction
-  tag: v4.3.8
+  tag: v4.3.9
   retries: 0
   hmcts_sdp_networking: true
   is_paused_upon_creation: true
   max_active_runs: 1
   env_vars:
     LOG_LEVEL: INFO
+    MODE: DeltaLake
     ENDPOINT: DATA_LAKE_PROD
     AZURE_TABLE: workspace
     COPY_MODE: all
-    DRYRUN: "False"
+    DRYRUN: "True"
     WRITE_FOLDER_STRUCTURE: file_only
     LAND_BUCKET: mojap-land-dev
     EXCLUDE_FILES_REGEXPR: (^|/)_delta_log/|(?i:^(?!.*[.]parquet$))
