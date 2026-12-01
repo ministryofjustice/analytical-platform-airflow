@@ -15,7 +15,7 @@ dag:
 
 iam:
   athena: write
-
+  lake_formation: true
   s3_read_only:
     - alpha-nomis/nomis_dn/*
     - mojap-derived-tables/seeds/nomis_dn/*
