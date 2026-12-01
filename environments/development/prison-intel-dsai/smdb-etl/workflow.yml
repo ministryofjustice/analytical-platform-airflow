@@ -1,6 +1,6 @@
 dag:
   repository: moj-analytical-services/airflow-smdb-etl
-  tag: 1.4.1
+  tag: 1.4.5
   catchup: false
   depends_on_past: false
   is_paused_upon_creation: false
@@ -15,7 +15,7 @@ dag:
 
 iam:
   athena: write
-
+  lake_formation: true
   s3_read_only:
     - alpha-nomis/nomis_dn/*
     - mojap-derived-tables/seeds/nomis_dn/*
