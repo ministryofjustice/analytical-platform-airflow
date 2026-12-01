@@ -21,6 +21,7 @@ iam:
   s3_read_only:
     - alpha-app-kpi-s3-proxy/*
     - alpha-app-anvil-access-tool/*
+    - alpha-app-intel-app-homepage/*
 
   s3_read_write:
     - alpha-app-bentham-app/*
