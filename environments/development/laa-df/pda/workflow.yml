@@ -1,7 +1,7 @@
 ---
 dag:
   repository: moj-analytical-services/laa-provider-details-etl
-  tag: 3.0.3-alpha
+  tag: 3.1.0-test
   retries: 0
   retry_delay: 150
   env_vars:
