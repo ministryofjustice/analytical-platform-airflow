@@ -1,6 +1,12 @@
 dag:
   repository: moj-analytical-services/airflow-hmpps-socn-dashboards
-  tag: v1.0.12
+  tag: v1.0.14
+
+  env_vars:
+    SOCN_SHAREPOINT_DOMAIN: justiceuk.sharepoint.com
+    SOCN_SHAREPOINT_SITE: Joint-SOC-Hub
+    SOCN_SHAREPOINT_LIBRARY: Documents
+    SOCN_SHAREPOINT_FOLDER: Data/SOC Dashboards/Datasets
 
   compute_profile: general-on-demand-8vcpu-32gb
 
@@ -123,6 +129,11 @@ dag:
       env_vars:
         STEP: "22_fno_enrichment"
       dependencies: [step_21_crime_ops_cohort]
+
+    step_23_publish_sharepoint:
+      env_vars:
+        STEP: "23_publish_sharepoint"
+      dependencies: [step_22_fno_enrichment]
 
 notifications:
   slack_channel: niu-soc-dashboards
