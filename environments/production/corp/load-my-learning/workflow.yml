@@ -1,8 +1,8 @@
 ---
 dag:
   repository: moj-analytical-services/moj-data-loader
-  tag: v2.0.0-p1
-  schedule: "30 * * * *"
+  tag: v2.2.4-alpha
+  schedule: "0 13 * * *"
   is_paused_upon_creation: true
   env_vars:
     MODAL_ALLOW_PROD: "true"
@@ -22,7 +22,6 @@ dag:
     load-mylearning__report_id_438:
       env_vars:
         MODAL_PIPELINE_NAME: " mylearning__report_id_438"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     load-mylearning__report_id_284:
       env_vars:
         MODAL_PIPELINE_NAME: " mylearning__report_id_284"
@@ -35,13 +34,13 @@ iam:
   glue: true
 
   s3_read_only:
-    - mojap-land/corporate/report_extractor_prod/splashbi/*
+    - mojap-land/corporate/mylearning/all_history_extraction/*
 
   s3_read_write:
     - mojap-processed/domain__hr/env__prod/corporate_mylearning/*
     - mojap-processed/domain__hr/env__prod/corporate_mylearning_staging/*
     - mojap-processed/domain__hr/env__prod/athena_query_dump/*
-    - mojap-processed/corporate/sop/prod/*
+
 
 notifications:
   slack_channel: dmet-corp-notifications
