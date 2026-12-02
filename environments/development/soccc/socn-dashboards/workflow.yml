@@ -1,6 +1,9 @@
 dag:
   repository: moj-analytical-services/airflow-hmpps-socn-dashboards
-  tag: v1.0.1
+  tag: v1.0.13
+
+  env_vars:
+    SOCN_S3_PREFIX: dashboards-development/runtime-python313
 
   compute_profile: general-on-demand-8vcpu-32gb
 
