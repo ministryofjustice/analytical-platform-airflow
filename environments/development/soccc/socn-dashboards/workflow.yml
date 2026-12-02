@@ -6,7 +6,7 @@ dag:
     SOCN_S3_PREFIX: dashboards-development/runtime-python313
     SOCN_SHAREPOINT_DOMAIN: justiceuk.sharepoint.com
     SOCN_SHAREPOINT_SITE: Joint-SOC-Hub
-    SOCN_SHAREPOINT_LIBRARY: Shared Documents
+    SOCN_SHAREPOINT_LIBRARY: Documents
     SOCN_SHAREPOINT_FOLDER: Data/SOC Dashboards/Testing
 
   compute_profile: general-on-demand-8vcpu-32gb
