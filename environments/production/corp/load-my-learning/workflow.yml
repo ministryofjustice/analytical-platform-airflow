@@ -28,7 +28,6 @@ dag:
     load-mylearning__report_id_125:
       env_vars:
         MODAL_PIPELINE_NAME: " mylearning__report_id_125"
-    
 iam:
   athena: write
   glue: true
