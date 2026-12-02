@@ -47,7 +47,7 @@ dag:
       - "s3://hmcts/datasets/derived-tribunals/extract/sscs_factprehearingpostponements"
       - "s3://hmcts/datasets/derived-tribunals/extract/sscs_factsessions"
   repository: moj-analytical-services/moj-data-loader
-  tag: v2.2.3
+  tag: v2.2.4
   max_active_runs: 1
   retries: 2
   compute_profile: general-on-demand-2vcpu-8gb
