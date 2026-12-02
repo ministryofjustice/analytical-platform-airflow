@@ -46,13 +46,14 @@ dag:
       - "s3://hmcts/datasets/dev/derived-tribunals/extract/sscs_factprehearingpostponements"
       - "s3://hmcts/datasets/dev/derived-tribunals/extract/sscs_factsessions"
   repository: moj-analytical-services/moj-data-loader
-  tag: v2.2.1
+  tag: v2.2.4
   max_active_runs: 1
   retries: 0
   compute_profile: general-on-demand-2vcpu-8gb
   env_vars:
     MODAL_ENV: dev
     MODAL_ALLOW_PROD: "false"
+    MODAL_FULL_REFRESH: "false"
     MODAL_SCHEMA_CONTRACT: evolve
     AWS_DEFAULT_REGION: eu-west-1
     AWS_ATHENA_QUERY_EXTRACT_REGION: eu-west-1
@@ -63,265 +64,265 @@ dag:
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_bridgeclaimjurisdiction"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/bridgeclaimjurisdiction
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/bridgeclaimjurisdiction
     load_et_bridgerejectedclaimsrejectedreason:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_bridgerejectedclaimsrejectedreason"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/bridgerejectedclaimsrejectedreason
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/bridgerejectedclaimsrejectedreason
     load_et_datadictionary:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_datadictionary"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/datadictionary
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/datadictionary
     load_et_dimclaim:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_dimclaim"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/dimclaim
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/dimclaim
     load_et_dimdate:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_dimdate"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/dimdate
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/dimdate
     load_et_dimdisposaltype:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_dimdisposaltype"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/dimdisposaltype
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/dimdisposaltype
     load_et_dimhearing:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_dimhearing"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/dimhearing
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/dimhearing
     load_et_dimhearingstatus:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_dimhearingstatus"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/dimhearingstatus
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/dimhearingstatus
     load_et_dimjudicialpaymentregion:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_dimjudicialpaymentregion"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/dimjudicialpaymentregion
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/dimjudicialpaymentregion
     load_et_dimjurisdiction:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_dimjurisdiction"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/dimjurisdiction
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/dimjurisdiction
     load_et_dimjurisdictionoutcome:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_dimjurisdictionoutcome"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/dimjurisdictionoutcome
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/dimjurisdictionoutcome
     load_et_dimmanagingoffice:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_dimmanagingoffice"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/dimmanagingoffice
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/dimmanagingoffice
     load_et_dimrejectedreason:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_dimrejectedreason"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/dimrejectedreason
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/dimrejectedreason
     load_et_dimrole:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_dimrole"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/dimrole
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/dimrole
     load_et_dimsource:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_dimsource"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/dimsource
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/dimsource
     load_et_factacceptedclaims:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_factacceptedclaims"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/factacceptedclaims
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/factacceptedclaims
     load_et_factdisposedclaims:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_factdisposedclaims"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/factdisposedclaims
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/factdisposedclaims
     load_et_factdisposedjurisdictions:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_factdisposedjurisdictions"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/factdisposedjurisdictions
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/factdisposedjurisdictions
     load_et_facthearingdays:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_facthearingdays"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/facthearingdays
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/facthearingdays
     load_et_factmemberdays:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_factmemberdays"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/factmemberdays
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/factmemberdays
     load_et_factopenclaims:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_factopenclaims"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/factopenclaims
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/factopenclaims
     load_et_factpostponedhearings:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_factpostponedhearings"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/factpostponedhearings
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/factpostponedhearings
     load_et_factrejectedclaims:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_factrejectedclaims"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/factrejectedclaims
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/factrejectedclaims
     load_et_factservedclaims:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_factservedclaims"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/factservedclaims
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/factservedclaims
     load_et_factsittingdays:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_factsittingdays"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/factsittingdays
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/factsittingdays
     load_et_factsubmittedclaims:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_et_factsubmittedclaims"
       env_vars:
-        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated/factsubmittedclaims
+        MODAL_PIPELINE_NAME: employment_tribunal_amalgamated_dev/factsubmittedclaims
     load_sscs_dimcase:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_sscs_dimcase"
       env_vars:
-        MODAL_PIPELINE_NAME: sscs/dimcase
+        MODAL_PIPELINE_NAME: sscs_dev/dimcase
     load_sscs_dimconstituent:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_sscs_dimconstituent"
       env_vars:
-        MODAL_PIPELINE_NAME: sscs/dimconstituent
+        MODAL_PIPELINE_NAME: sscs_dev/dimconstituent
     load_sscs_dimconstituentbridge:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_sscs_dimconstituentbridge"
       env_vars:
-        MODAL_PIPELINE_NAME: sscs/dimconstituentbridge
+        MODAL_PIPELINE_NAME: sscs_dev/dimconstituentbridge
     load_sscs_dimconstituentgroup:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_sscs_dimconstituentgroup"
       env_vars:
-        MODAL_PIPELINE_NAME: sscs/dimconstituentgroup
+        MODAL_PIPELINE_NAME: sscs_dev/dimconstituentgroup
     load_sscs_dimdate:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_sscs_dimdate"
       env_vars:
-        MODAL_PIPELINE_NAME: sscs/dimdate
+        MODAL_PIPELINE_NAME: sscs_dev/dimdate
     load_sscs_dimhearing:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_sscs_dimhearing"
       env_vars:
-        MODAL_PIPELINE_NAME: sscs/dimhearing
+        MODAL_PIPELINE_NAME: sscs_dev/dimhearing
     load_sscs_dimoutcome:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_sscs_dimoutcome"
       env_vars:
-        MODAL_PIPELINE_NAME: sscs/dimoutcome
+        MODAL_PIPELINE_NAME: sscs_dev/dimoutcome
     load_sscs_dimsession:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_sscs_dimsession"
       env_vars:
-        MODAL_PIPELINE_NAME: sscs/dimsession
+        MODAL_PIPELINE_NAME: sscs_dev/dimsession
     load_sscs_dimstate:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_sscs_dimstate"
       env_vars:
-        MODAL_PIPELINE_NAME: sscs/dimstate
+        MODAL_PIPELINE_NAME: sscs_dev/dimstate
     load_sscs_dimvenue:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_sscs_dimvenue"
       env_vars:
-        MODAL_PIPELINE_NAME: sscs/dimvenue
+        MODAL_PIPELINE_NAME: sscs_dev/dimvenue
     load_sscs_factcaseoutcomeevents:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_sscs_factcaseoutcomeevents"
       env_vars:
-        MODAL_PIPELINE_NAME: sscs/factcaseoutcomeevents
+        MODAL_PIPELINE_NAME: sscs_dev/factcaseoutcomeevents
     load_sscs_factcaseoutcomes:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_sscs_factcaseoutcomes"
       env_vars:
-        MODAL_PIPELINE_NAME: sscs/factcaseoutcomes
+        MODAL_PIPELINE_NAME: sscs_dev/factcaseoutcomes
     load_sscs_factcasestates:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_sscs_factcasestates"
       env_vars:
-        MODAL_PIPELINE_NAME: sscs/factcasestates
+        MODAL_PIPELINE_NAME: sscs_dev/factcasestates
     load_sscs_factdisposals:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_sscs_factdisposals"
       env_vars:
-        MODAL_PIPELINE_NAME: sscs/factdisposals
+        MODAL_PIPELINE_NAME: sscs_dev/factdisposals
     load_sscs_facthearings:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_sscs_facthearings"
       env_vars:
-        MODAL_PIPELINE_NAME: sscs/facthearings
+        MODAL_PIPELINE_NAME: sscs_dev/facthearings
     load_sscs_factprehearingpostponements:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_sscs_factprehearingpostponements"
       env_vars:
-        MODAL_PIPELINE_NAME: sscs/factprehearingpostponements
+        MODAL_PIPELINE_NAME: sscs_dev/factprehearingpostponements
     load_sscs_factsessions:
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_sscs_factsessions"
       env_vars:
-        MODAL_PIPELINE_NAME: sscs/factsessions
+        MODAL_PIPELINE_NAME: sscs_dev/factsessions
   is_paused_upon_creation: true
 iam:
   athena: write
   glue: true
   s3_read_only:
-    - mojap-land/hmcts/derived-tribunals/*
+    - mojap-land-dev/hmcts/derived-tribunals/snapshots/*
   s3_read_write:
     - mojap-processed/domain__hmcts/env__dev/*
 maintainers:
