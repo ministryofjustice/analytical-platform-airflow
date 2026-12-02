@@ -1,6 +1,6 @@
 dag:
   repository: moj-analytical-services/airflow-sdp-extraction
-  tag: v4.3.7
+  tag: v4.3.10
   retries: 0
   hmcts_sdp_networking: true
   max_active_runs: 1
@@ -12,8 +12,9 @@ dag:
     FILENAME_COL_NAME: "meta__source_file"
     LAND_BUCKET: "mojap-land-dev"
     COPY_MODE: "all"
+    FAIL_ON_NO_FILES: "true"
     WRITE_FOLDER_STRUCTURE: "file_only"
-    EXCLUDED_FILES_REGEXPR: "(?i)^(?!.*[.]parquet$)"
+    EXCLUDE_FILES_REGEXPR: "(?i)^(?!.*[.]parquet$)"
 
   tasks:
     # Employment Tribunals - 26 tables
@@ -23,7 +24,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/bridgeclaimjurisdiction/"
         S3_TABLE: "bridgeclaimjurisdiction"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_bridgeclaimjurisdiction"
@@ -33,7 +34,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/bridgerejectedclaimsrejectedreason/"
         S3_TABLE: "bridgerejectedclaimsrejectedreason"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_bridgerejectedclaimsrejectedreason"
@@ -43,7 +44,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/datadictionary/"
         S3_TABLE: "datadictionary"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_datadictionary"
@@ -53,7 +54,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/dimclaim/"
         S3_TABLE: "dimclaim"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_dimclaim"
@@ -63,7 +64,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/dimdate/"
         S3_TABLE: "dimdate"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_dimdate"
@@ -73,7 +74,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/dimdisposaltype/"
         S3_TABLE: "dimdisposaltype"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_dimdisposaltype"
@@ -83,7 +84,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/dimhearing/"
         S3_TABLE: "dimhearing"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_dimhearing"
@@ -93,7 +94,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/dimhearingstatus/"
         S3_TABLE: "dimhearingstatus"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_dimhearingstatus"
@@ -103,7 +104,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/dimjudicialpaymentregion/"
         S3_TABLE: "dimjudicialpaymentregion"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_dimjudicialpaymentregion"
@@ -113,7 +114,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/dimjurisdiction/"
         S3_TABLE: "dimjurisdiction"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_dimjurisdiction"
@@ -123,7 +124,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/dimjurisdictionoutcome/"
         S3_TABLE: "dimjurisdictionoutcome"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_dimjurisdictionoutcome"
@@ -133,7 +134,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/dimmanagingoffice/"
         S3_TABLE: "dimmanagingoffice"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_dimmanagingoffice"
@@ -143,7 +144,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/dimrejectedreason/"
         S3_TABLE: "dimrejectedreason"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_dimrejectedreason"
@@ -153,7 +154,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/dimrole/"
         S3_TABLE: "dimrole"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_dimrole"
@@ -163,7 +164,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/dimsource/"
         S3_TABLE: "dimsource"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_dimsource"
@@ -173,7 +174,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/factacceptedclaims/"
         S3_TABLE: "factacceptedclaims"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_factacceptedclaims"
@@ -183,7 +184,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/factdisposedclaims/"
         S3_TABLE: "factdisposedclaims"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_factdisposedclaims"
@@ -193,7 +194,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/factdisposedjurisdictions/"
         S3_TABLE: "factdisposedjurisdictions"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_factdisposedjurisdictions"
@@ -203,7 +204,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/facthearingdays/"
         S3_TABLE: "facthearingdays"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_facthearingdays"
@@ -213,7 +214,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/factmemberdays/"
         S3_TABLE: "factmemberdays"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_factmemberdays"
@@ -223,7 +224,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/factopenclaims/"
         S3_TABLE: "factopenclaims"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_factopenclaims"
@@ -233,7 +234,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/factpostponedhearings/"
         S3_TABLE: "factpostponedhearings"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_factpostponedhearings"
@@ -243,7 +244,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/factrejectedclaims/"
         S3_TABLE: "factrejectedclaims"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_factrejectedclaims"
@@ -253,7 +254,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/factservedclaims/"
         S3_TABLE: "factservedclaims"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_factservedclaims"
@@ -263,7 +264,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/factsittingdays/"
         S3_TABLE: "factsittingdays"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_factsittingdays"
@@ -273,7 +274,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/employment_tribunal_amalgamated.db/factsubmittedclaims/"
         S3_TABLE: "factsubmittedclaims"
         DATABASE_NAME: "employment_tribunal_amalgamated_dev"
-        LAND_PATH: "hmcts/derived-tribunals/employment_tribunal_amalgamated/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/employment_tribunal_amalgamated/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/et_factsubmittedclaims"
@@ -285,7 +286,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/sscs.db/dimcase/"
         S3_TABLE: "dimcase"
         DATABASE_NAME: "sscs_dev"
-        LAND_PATH: "hmcts/derived-tribunals/sscs/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/sscs/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/sscs_dimcase"
@@ -295,7 +296,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/sscs.db/dimconstituent/"
         S3_TABLE: "dimconstituent"
         DATABASE_NAME: "sscs_dev"
-        LAND_PATH: "hmcts/derived-tribunals/sscs/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/sscs/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/sscs_dimconstituent"
@@ -305,7 +306,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/sscs.db/dimconstituentbridge/"
         S3_TABLE: "dimconstituentbridge"
         DATABASE_NAME: "sscs_dev"
-        LAND_PATH: "hmcts/derived-tribunals/sscs/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/sscs/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/sscs_dimconstituentbridge"
@@ -315,7 +316,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/sscs.db/dimconstituentgroup/"
         S3_TABLE: "dimconstituentgroup"
         DATABASE_NAME: "sscs_dev"
-        LAND_PATH: "hmcts/derived-tribunals/sscs/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/sscs/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/sscs_dimconstituentgroup"
@@ -325,7 +326,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/sscs.db/dimdate/"
         S3_TABLE: "dimdate"
         DATABASE_NAME: "sscs_dev"
-        LAND_PATH: "hmcts/derived-tribunals/sscs/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/sscs/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/sscs_dimdate"
@@ -335,7 +336,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/sscs.db/dimhearing/"
         S3_TABLE: "dimhearing"
         DATABASE_NAME: "sscs_dev"
-        LAND_PATH: "hmcts/derived-tribunals/sscs/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/sscs/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/sscs_dimhearing"
@@ -345,7 +346,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/sscs.db/dimoutcome/"
         S3_TABLE: "dimoutcome"
         DATABASE_NAME: "sscs_dev"
-        LAND_PATH: "hmcts/derived-tribunals/sscs/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/sscs/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/sscs_dimoutcome"
@@ -355,7 +356,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/sscs.db/dimsession/"
         S3_TABLE: "dimsession"
         DATABASE_NAME: "sscs_dev"
-        LAND_PATH: "hmcts/derived-tribunals/sscs/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/sscs/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/sscs_dimsession"
@@ -365,7 +366,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/sscs.db/dimstate/"
         S3_TABLE: "dimstate"
         DATABASE_NAME: "sscs_dev"
-        LAND_PATH: "hmcts/derived-tribunals/sscs/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/sscs/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/sscs_dimstate"
@@ -375,7 +376,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/sscs.db/dimvenue/"
         S3_TABLE: "dimvenue"
         DATABASE_NAME: "sscs_dev"
-        LAND_PATH: "hmcts/derived-tribunals/sscs/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/sscs/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/sscs_dimvenue"
@@ -385,7 +386,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/sscs.db/factcaseoutcomeevents/"
         S3_TABLE: "factcaseoutcomeevents"
         DATABASE_NAME: "sscs_dev"
-        LAND_PATH: "hmcts/derived-tribunals/sscs/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/sscs/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/sscs_factcaseoutcomeevents"
@@ -395,7 +396,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/sscs.db/factcaseoutcomes/"
         S3_TABLE: "factcaseoutcomes"
         DATABASE_NAME: "sscs_dev"
-        LAND_PATH: "hmcts/derived-tribunals/sscs/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/sscs/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/sscs_factcaseoutcomes"
@@ -405,7 +406,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/sscs.db/factcasestates/"
         S3_TABLE: "factcasestates"
         DATABASE_NAME: "sscs_dev"
-        LAND_PATH: "hmcts/derived-tribunals/sscs/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/sscs/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/sscs_factcasestates"
@@ -415,7 +416,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/sscs.db/factdisposals/"
         S3_TABLE: "factdisposals"
         DATABASE_NAME: "sscs_dev"
-        LAND_PATH: "hmcts/derived-tribunals/sscs/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/sscs/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/sscs_factdisposals"
@@ -425,7 +426,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/sscs.db/facthearings/"
         S3_TABLE: "facthearings"
         DATABASE_NAME: "sscs_dev"
-        LAND_PATH: "hmcts/derived-tribunals/sscs/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/sscs/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/sscs_facthearings"
@@ -435,7 +436,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/sscs.db/factprehearingpostponements/"
         S3_TABLE: "factprehearingpostponements"
         DATABASE_NAME: "sscs_dev"
-        LAND_PATH: "hmcts/derived-tribunals/sscs/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/sscs/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/sscs_factprehearingpostponements"
@@ -445,7 +446,7 @@ dag:
         BLOB_PREFIX: "synapse/workspaces/mi-synapse-prod/warehouse/sscs.db/factsessions/"
         S3_TABLE: "factsessions"
         DATABASE_NAME: "sscs_dev"
-        LAND_PATH: "hmcts/derived-tribunals/sscs/"
+        LAND_PATH: "hmcts/derived-tribunals/snapshots/sscs/snapshot_date={{ dag_run.start_date.strftime('%Y-%m-%d') }}/snapshot_id={{ run_id }}/"
       compute_profile: general-on-demand-16vcpu-64gb
       outlets:
         - "s3://hmcts/datasets/dev/derived-tribunals/extract/sscs_factsessions"
