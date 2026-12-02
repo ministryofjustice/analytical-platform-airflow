@@ -45,7 +45,7 @@ dag:
       - s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_sscs_factprehearingpostponements
       - s3://hmcts/datasets/dev/derived-tribunals/modal-load/load_sscs_factsessions
   repository: ministryofjustice/analytical-platform-airflow-cadet-deployer
-  tag: 1.5.12
+  tag: 1.5.15
   compute_profile: general-on-demand-16vcpu-64gb
   catchup: false
   is_paused_upon_creation: true
