@@ -1,6 +1,6 @@
 dag:
   repository: moj-analytical-services/airflow-sdt
-  tag: v6.3.0
+  tag: v6.4.0
   compute_profile: "general-spot-4vcpu-16gb"
   env_vars:
     AIRFLOW_ENVIRONMENT: "PRODUCTION"
