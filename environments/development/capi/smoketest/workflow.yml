@@ -46,7 +46,7 @@ dag:
       dependencies: [prepare]
       env_vars:
         PROCESS_TYPE: delius_batch
-        DYNACONF_BATCH_INFERENCE_FILE_SIZE: "1000"
+        DYNACONF_BATCH_INFERENCE_FILE_SIZE: "200"
     postprocess:
       dependencies: [bcst, layerthree, nomis, delius_batch]
       env_vars:
