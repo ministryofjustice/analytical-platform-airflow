@@ -21,17 +21,9 @@ def merge_dicts(dict1, dict2):
     return result
 
 
-# Custom filter to safely render a value as a double-quoted YAML scalar,
-# escaping any characters (e.g. embedded quotes) that would otherwise break
-# the surrounding YAML document.
-def yaml_str(value):
-    return yaml.dump(str(value), default_style='"', allow_unicode=True).strip()
-
-
 # Load Jinja template
 env = Environment(loader=FileSystemLoader("."))
 env.filters['merge_dicts'] = merge_dicts
-env.filters['yaml_str'] = yaml_str
 template = env.get_template("scripts/workflow_generator/templates/workflow.yml.j2")
 
 workflow_file = sys.argv[1]
