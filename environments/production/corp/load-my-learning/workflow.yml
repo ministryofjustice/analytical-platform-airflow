@@ -40,7 +40,6 @@ iam:
     - mojap-processed/domain__hr/env__prod/corporate_mylearning_staging/*
     - mojap-processed/domain__hr/env__prod/athena_query_dump/*
 
-
 notifications:
   slack_channel: dmet-corp-notifications
 
