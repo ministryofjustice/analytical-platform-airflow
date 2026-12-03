@@ -1,23 +1,23 @@
 dag:
   repository: moj-analytical-services/bold_rr_pilot_families_llm_info_extraction
-  tag: je-test-v1.1.7-dev
+  tag: je-test-v1.1.12-dev
   env_vars:
     # Keep the existing development environment and AWS region.
     ENV_FOR_DYNACONF: dev
     AWS_DEFAULT_REGION: eu-west-1
 
-    DYNACONF_DATASET: 2324_je_20261109_01
-    DYNACONF_RUN_VERSION: je_test_20261109_01
-    DYNACONF_ADDRESS_AUDIT_TABLE: address_detection_audit_2324_je_20261109_01
+    DYNACONF_DATASET: 2324_visitor_addr_je_1k_20261202_01
+    DYNACONF_RUN_VERSION: je_visitor_addr_1k_20261202_01
+    DYNACONF_ADDRESS_AUDIT_TABLE: address_detection_audit_2324_visitor_addr_je_1k_20261202_01
 
     DYNACONF_SAMPLE_FROM_COHORT: "true"
     DYNACONF_LIMIT_ROWS: "true"
-    DYNACONF_LIMIT: "20"
+    DYNACONF_LIMIT: "1000"
     DYNACONF_ADDRESS_AUDIT_ENABLED: "true"
     DYNACONF_ADDRESS_DETECTION_ENABLED: "true"
     DYNACONF_BATCH_INFERENCE_MAX_TRIES: "5"
 
-    DYNACONF_ADDRESS_BASELINE_MASTER_TABLE: address_baseline_master_je_20261109_01
+    DYNACONF_ADDRESS_BASELINE_MASTER_TABLE: address_baseline_master_je_1k_20261202_01
 
     DYNACONF_MAX_TOKENS: "8192"
 
@@ -46,6 +46,7 @@ dag:
       dependencies: [prepare]
       env_vars:
         PROCESS_TYPE: delius_batch
+        DYNACONF_BATCH_INFERENCE_FILE_SIZE: "1000"
     postprocess:
       dependencies: [bcst, layerthree, nomis, delius_batch]
       env_vars:
