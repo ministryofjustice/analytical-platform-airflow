@@ -21,13 +21,13 @@ dag:
         MODAL_PIPELINE_NAME: "mylearning__report_id_422"
     load-mylearning__report_id_438:
       env_vars:
-        MODAL_PIPELINE_NAME: " mylearning__report_id_438"
+        MODAL_PIPELINE_NAME: "mylearning__report_id_438"
     load-mylearning__report_id_284:
       env_vars:
-        MODAL_PIPELINE_NAME: " mylearning__report_id_284"
+        MODAL_PIPELINE_NAME: "mylearning__report_id_284"
     load-mylearning__report_id_125:
       env_vars:
-        MODAL_PIPELINE_NAME: " mylearning__report_id_125"
+        MODAL_PIPELINE_NAME: "mylearning__report_id_125"
 iam:
   athena: write
   glue: true
