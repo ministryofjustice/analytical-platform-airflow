@@ -49,6 +49,9 @@
   catchup: {{ dag.catchup|default(False) }}
   is_paused_upon_creation: {{ dag.is_paused_upon_creation|default(False) }}
   max_active_runs: {{ dag.max_active_runs|default(1) }}
+  {%- if dag.max_active_tasks %}
+  max_active_tasks: {{ dag.max_active_tasks }}
+  {%- endif %}
   {%- if dag.params %}
   params:
     {%- for k, v in dag.params.items() %}
