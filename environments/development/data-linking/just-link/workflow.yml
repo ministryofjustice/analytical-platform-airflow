@@ -224,7 +224,7 @@ dag:
         PIPELINE_VERSION: dev
 
     standardised_nodes_fines_gob:
-      compute_profile: general-spot-16vcpu-64gb
+      compute_profile: general-spot-32vcpu-128gb
       env_vars:
         PIPELINE_STAGE: standardised_nodes
         PIPELINE_DATASET: fines_gob
@@ -232,7 +232,7 @@ dag:
       dependencies: [source_nodes_fines_gob]
 
     model_training_fines_gob:
-      compute_profile: general-spot-16vcpu-64gb
+      compute_profile: general-spot-32vcpu-128gb
       env_vars:
         PIPELINE_STAGE: model_training
         PIPELINE_DATASET: fines_gob
@@ -240,7 +240,7 @@ dag:
       dependencies: [standardised_nodes_fines_gob]
 
     edge_generation_fines_gob:
-      compute_profile: general-spot-16vcpu-64gb
+      compute_profile: general-spot-32vcpu-128gb
       env_vars:
         PIPELINE_STAGE: edge_generation
         PIPELINE_DATASET: fines_gob
