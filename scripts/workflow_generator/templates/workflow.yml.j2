@@ -77,6 +77,11 @@
     {%- if dag.tasks %}
     {%- for task_name, task in dag.tasks.items() %}
     {{ task_name }}:
+      {%- if task.empty_operator|default(false) %}
+      operator: airflow.operators.empty.EmptyOperator
+      task_id: {{ meta.project }}-{{ meta.workflow }}-{{ task_name }}
+      trigger_rule: all_success
+      {%- else %}
       operator: {{ meta.operator }}
       name: {{ meta.project }}-{{ meta.workflow }}-{{ task_name }}
       task_id: {{ meta.project }}-{{ meta.workflow }}-{{ task_name }}
@@ -103,6 +108,7 @@
       workflow: {{ meta.workflow }}
       {%- if task.skip_on_exit_code %}
       skip_on_exit_code: {{ task.skip_on_exit_code }}
+      {%- endif %}
       {%- endif %}
       {%- if task.dependencies %}
       dependencies: {{ task.dependencies }}

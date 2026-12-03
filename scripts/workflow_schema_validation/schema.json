@@ -129,6 +129,10 @@
               "type": "dict",
               "required": false
             },
+            "empty_operator": {
+              "type": "boolean",
+              "required": false
+            },
             "dependencies": {
               "type": "list",
               "schema": { "type": "string" },
