@@ -1,0 +1,56 @@
+---
+dag:
+  repository: moj-analytical-services/moj-data-loader
+  tag: v2.2.5
+  schedule: "0 13 * * *"
+  is_paused_upon_creation: true
+  env_vars:
+    MODAL_ALLOW_PROD: "true"
+    MODAL_ENV: "prod"
+    MODAL_SCHEMA_CONTRACT: "freeze"
+    AWS_DEFAULT_REGION: "eu-west-1"
+    AWS_ATHENA_QUERY_EXTRACT_REGION: "eu-west-1"
+    AWS_DEFAULT_EXTRACT_REGION: "eu-west-1"
+  catchup: false
+  max_active_runs: 1
+  retries: 2
+  compute_profile: general-on-demand-2vcpu-8gb
+  tasks:
+    load-mylearning__report_id_422:
+      env_vars:
+        MODAL_PIPELINE_NAME: "mylearning__report_id_422"
+    load-mylearning__report_id_438:
+      env_vars:
+        MODAL_PIPELINE_NAME: " mylearning__report_id_438"
+    load-mylearning__report_id_284:
+      env_vars:
+        MODAL_PIPELINE_NAME: " mylearning__report_id_284"
+    load-mylearning__report_id_125:
+      env_vars:
+        MODAL_PIPELINE_NAME: " mylearning__report_id_125"
+iam:
+  athena: write
+  glue: true
+
+  s3_read_only:
+    - mojap-land/corporate/mylearning/all_history_extraction/*
+
+  s3_read_write:
+    - mojap-processed/domain__hr/env__prod/corporate_mylearning/*
+    - mojap-processed/domain__hr/env__prod/corporate_mylearning_staging/*
+    - mojap-processed/domain__hr/env__prod/athena_query_dump/*
+
+notifications:
+  slack_channel: dmet-corp-notifications
+
+  emails:
+    - Laurence.Droy@justice.gov.uk
+    - jude.dedzo@justice.gov.uk
+
+maintainers:
+  - ltd-pa
+  - dedzo
+
+tags:
+  business_unit: Central Digital
+  owner: Laurence.Droy@justice.gov.uk
