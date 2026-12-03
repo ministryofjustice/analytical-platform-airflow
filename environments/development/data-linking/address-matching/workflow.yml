@@ -1,0 +1,107 @@
+dag:
+  repository: moj-analytical-services/data_linking
+  tag: "v5.0.0.address.dev1"
+  retries: 1
+  retry_delay: 150
+  max_active_runs: 1
+
+  env_vars:
+    SNAPSHOT_DATE: "latest"
+    ADDRESS_MATCHING_RUN_MODE: "all"
+    ADDRESS_MATCHING_CHUNK_SIZE: "5000000"
+
+  tasks:
+    source_nodes_civil_address:
+      compute_profile: general-spot-1vcpu-4gb
+      env_vars:
+        PIPELINE_STAGE: source_nodes
+        PIPELINE_DATASET: civil-address
+        PIPELINE_VERSION: dev
+
+    source_nodes_family_address:
+      compute_profile: general-spot-1vcpu-4gb
+      env_vars:
+        PIPELINE_STAGE: source_nodes
+        PIPELINE_DATASET: family-address
+        PIPELINE_VERSION: dev
+
+    source_nodes_mags_address:
+      compute_profile: general-spot-1vcpu-4gb
+      env_vars:
+        PIPELINE_STAGE: source_nodes
+        PIPELINE_DATASET: mags-address
+        PIPELINE_VERSION: dev
+
+    source_nodes_nomis_address:
+      compute_profile: general-spot-1vcpu-4gb
+      env_vars:
+        PIPELINE_STAGE: source_nodes
+        PIPELINE_DATASET: nomis-address
+        PIPELINE_VERSION: dev
+
+    source_nodes_xhibit_address:
+      compute_profile: general-spot-1vcpu-4gb
+      env_vars:
+        PIPELINE_STAGE: source_nodes
+        PIPELINE_DATASET: xhibit-address
+        PIPELINE_VERSION: dev
+
+    source_nodes_cp_address:
+      compute_profile: general-spot-1vcpu-4gb
+      env_vars:
+        PIPELINE_STAGE: source_nodes
+        PIPELINE_DATASET: cp-address
+        PIPELINE_VERSION: dev
+
+    address_matching_all:
+      compute_profile: general-spot-32vcpu-128gb
+      env_vars:
+        PIPELINE_STAGE: address_matching
+        PIPELINE_DATASET: cp-address
+        PIPELINE_VERSION: dev
+      dependencies:
+        - source_nodes_civil_address
+        - source_nodes_family_address
+        - source_nodes_mags_address
+        - source_nodes_nomis_address
+        - source_nodes_xhibit_address
+        - source_nodes_cp_address
+
+    products_address_spine:
+      compute_profile: general-spot-1vcpu-4gb
+      env_vars:
+        PIPELINE_STAGE: products
+        PIPELINE_DATASET: cp-address
+        PIPELINE_VERSION: dev
+      dependencies:
+        - address_matching_all
+
+iam:
+  athena: write
+  s3_read_only:
+    - alpha-mojap-curated-mags/*
+    - alpha-mojap-curated-xhibit/*
+    - alpha-nomis/*
+    - alpha-mojap-curated-open-data/*
+    - moj-analytics-lookup-tables/*
+    - moj-analytics-s3-logs/alpha-data-linking/*
+    - moj-analytics-s3-logs/alpha-data-linking-anonymised/*
+    - mojap-derived-tables/prod/*
+    - alpha-mojap-common-platform/dev*/database/*
+    - alpha-mojap-derived-family/*
+    - alpha-mojap-civil/*
+    - alpha-geography/prod/*/curated/*
+    - alpha-enforcement-data-engineering/db_v2/*
+
+  s3_read_write:
+    - alpha-data-linking/*
+    - alpha-data-linking-anonymised/*
+
+maintainers:
+  - ThomasHepworth
+  - samnlindsay
+  - chloepugh
+
+tags:
+  business_unit: Central Digital
+  owner: thomas.hepworth@justice.gov.uk
