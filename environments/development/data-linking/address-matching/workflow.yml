@@ -1,7 +1,7 @@
 dag:
   repository: moj-analytical-services/data_linking
-  tag: "v5.0.0.address.dev1"
-  retries: 1
+  tag: "v5.0.0.address.dev3"
+  retries: 2
   retry_delay: 150
   max_active_runs: 1
 
@@ -57,7 +57,7 @@ dag:
       compute_profile: general-spot-32vcpu-128gb
       env_vars:
         PIPELINE_STAGE: address_matching
-        PIPELINE_DATASET: cp-address
+        PIPELINE_ENTITY: address
         PIPELINE_VERSION: dev
       dependencies:
         - source_nodes_civil_address
@@ -71,7 +71,7 @@ dag:
       compute_profile: general-spot-1vcpu-4gb
       env_vars:
         PIPELINE_STAGE: products
-        PIPELINE_DATASET: cp-address
+        PIPELINE_ENTITY: address
         PIPELINE_VERSION: dev
       dependencies:
         - address_matching_all
@@ -95,7 +95,6 @@ iam:
 
   s3_read_write:
     - alpha-data-linking/*
-    - alpha-data-linking-anonymised/*
 
 maintainers:
   - ThomasHepworth
