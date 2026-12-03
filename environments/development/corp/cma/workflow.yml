@@ -15,7 +15,7 @@ dag:
       env_vars:
         SOURCE_NAME: "mi"
         CLIENTS: "MoJ,CO"
-        INPUTS_JSON: '{"SOURCE_NAME": "mi", "clients": ["MoJ", "CO"]}'
+        INPUTS_JSON: "{\\\"SOURCE_NAME\\\": \\\"mi\\\", \\\"clients\\\": [\\\"MoJ\\\", \\\"CO\\\"]}"
 
 iam:
   athena: write
