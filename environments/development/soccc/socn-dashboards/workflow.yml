@@ -1,6 +1,6 @@
 dag:
   repository: moj-analytical-services/airflow-hmpps-socn-dashboards
-  tag: v1.0.14
+  tag: v1.0.15
 
   env_vars:
     SOCN_S3_PREFIX: dashboards-development/runtime-python313
