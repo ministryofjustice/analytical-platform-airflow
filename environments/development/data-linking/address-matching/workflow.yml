@@ -8,7 +8,7 @@ dag:
   env_vars:
     SNAPSHOT_DATE: "latest"
     ADDRESS_MATCHING_RUN_MODE: "all"
-    ADDRESS_MATCHING_CHUNK_SIZE: "5000000"
+    ADDRESS_MATCHING_CHUNK_SIZE: "10000000"
 
   tasks:
     source_nodes_civil_address:
