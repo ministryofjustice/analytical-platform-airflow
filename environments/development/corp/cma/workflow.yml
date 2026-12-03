@@ -1,7 +1,7 @@
 ---
 dag:
   repository: ministryofjustice/generic-api-extractor
-  tag: latest
+  tag: cma-test
   schedule: "0 6 * * *"
   env_vars:
     AWS_DEFAULT_REGION: "eu-west-1"
