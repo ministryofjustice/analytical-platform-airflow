@@ -18,7 +18,7 @@ dag:
 
   retries: 3
   retry_delay: 300
-  schedule: "0 7 * * *"
+  schedule: "0 6 * * *"
 
   tasks:
     step_01_extract_parquet:
