@@ -1,7 +1,7 @@
 ---
 dag:
   repository: ministryofjustice/generic-api-extractor
-  tag: v0.0.1
+  tag: v0.0.2
   schedule: "0 6 * * *"
   env_vars:
     AWS_DEFAULT_REGION: "eu-west-1"
@@ -10,6 +10,13 @@ dag:
     PROJECT_NAME: "cma"
     WORKFLOW_ID: "loginAndFetchCasesWorkflow"
     OUTPUT_PATH: "s3://analytical-platform-airflow-testing/corporate/cma/output.json"
+    CMA_GRANT_TYPE: "password"
+  secrets:
+    - cma-username
+    - cma-password
+    - cma-client-id
+    - cma-captcha-id
+    - cma-captcha-code
   tasks:
     extract-mi:
       env_vars:
