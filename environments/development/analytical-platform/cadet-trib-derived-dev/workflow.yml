@@ -14,7 +14,7 @@ dag:
     DBT_PROFILE_WORKGROUP: dbt-curated-dev
     DBT_PROJECT: mojap_derived_tables
     WORKFLOW_NAME: deploy-derived-tribunals-dev
-    BRANCH: feature/tribunals-dev-snapshot-models
+    BRANCH: main
     MODE: build
     THREAD_COUNT: 10
   tasks:
