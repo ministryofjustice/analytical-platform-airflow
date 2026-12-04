@@ -12,6 +12,7 @@ secrets:
   - example-secret
   - example-newsecret
   - empty-operator-secret
+  - another-operator-secret
 
 tags:
   business_unit: Central Digital
