@@ -14,7 +14,7 @@ dag:
     LAND_BUCKET: mojap-land
     COPY_MODE: all
     WRITE_FOLDER_STRUCTURE: file_only
-    FAIL_ON_NO_FILES: 'true'
+    FAIL_ON_NO_FILES: "true"
     EXCLUDE_FILES_REGEXPR: (?i)^(?!.*[.]parquet$)
   tasks:
     et_bridgeclaimjurisdiction:
