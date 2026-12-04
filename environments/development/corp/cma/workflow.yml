@@ -8,14 +8,14 @@ dag:
     CMA_ENV: "uat"
     environment: "dev"
     PROJECT_NAME: "cma"
-    WORKFLOW_ID: "loginAndFetchCasesWorkflow"
+    WORKFLOW_NAME: "loginAndFetchCasesWorkflow"
     OUTPUT_PATH: "s3://analytical-platform-airflow-testing/corporate/cma/output.json"
   tasks:
     extract-mi:
       env_vars:
         SOURCE_NAME: "mi"
         CLIENTS: "MoJ,CO"
-        INPUTS_JSON: "{\\\"SOURCE_NAME\\\": \\\"mi\\\", \\\"clients\\\": [\\\"MoJ\\\", \\\"CO\\\"]}"
+        WORKFLOW_INPUTS: "{\\\"SOURCE_NAME\\\": \\\"mi\\\", \\\"clients\\\": [\\\"MoJ\\\", \\\"CO\\\"]}"
 
 iam:
   athena: write
