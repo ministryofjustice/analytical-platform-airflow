@@ -35,7 +35,7 @@ dag:
         DBT_SELECT_CRITERIA: tag:ppud_derived
         ENFORCE_LAKE_FORMATION: true
         WORKFLOW_NAME: deploy-derived-probation-data-tables
-      dependencies: [curated_check_run_results]
+      dependencies: [curated_table_deploy]
 
     derived_check_run_results:
       compute_profile: general-on-demand-1vcpu-4gb
