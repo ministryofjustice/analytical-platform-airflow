@@ -36,6 +36,7 @@ iam:
     - mojap-derived-tables/seeds/lookup_court_disposals_v2/moj_disposal_codes/*
     - alpha-sentencing-pub/*
     - alpha-pris-shared/*
+    - alpha-ppas-wfp/Data/WFP-historic/NPS/*
 
   s3_read_write:
     - alpha-sa26-monitoring/*
