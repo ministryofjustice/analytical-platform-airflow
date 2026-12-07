@@ -1,14 +1,18 @@
 ---
 dag:
+  schedule:
+    datasets:
+      - "s3://hmcts/datasets/dev/derived-tribunals/extract/complete"
   repository: moj-analytical-services/moj-data-loader
-  tag: v2.1.15-dev
+  tag: v2.2.7
   max_active_runs: 1
   retries: 0
   compute_profile: general-on-demand-2vcpu-8gb
   env_vars:
     MODAL_ENV: dev
     MODAL_ALLOW_PROD: "false"
-    MODAL_SCHEMA_CONTRACT: freeze
+    MODAL_FULL_REFRESH: "false"
+    MODAL_SCHEMA_CONTRACT: evolve
     AWS_DEFAULT_REGION: eu-west-1
     AWS_ATHENA_QUERY_EXTRACT_REGION: eu-west-1
     AWS_DEFAULT_EXTRACT_REGION: eu-west-1
@@ -185,17 +189,66 @@ dag:
       compute_profile: general-on-demand-16vcpu-64gb
       env_vars:
         MODAL_PIPELINE_NAME: sscs_dev/factsessions
+
+    complete:
+      empty_operator: true
+      dependencies:
+        - load_et_bridgeclaimjurisdiction
+        - load_et_bridgerejectedclaimsrejectedreason
+        - load_et_datadictionary
+        - load_et_dimclaim
+        - load_et_dimdate
+        - load_et_dimdisposaltype
+        - load_et_dimhearing
+        - load_et_dimhearingstatus
+        - load_et_dimjudicialpaymentregion
+        - load_et_dimjurisdiction
+        - load_et_dimjurisdictionoutcome
+        - load_et_dimmanagingoffice
+        - load_et_dimrejectedreason
+        - load_et_dimrole
+        - load_et_dimsource
+        - load_et_factacceptedclaims
+        - load_et_factdisposedclaims
+        - load_et_factdisposedjurisdictions
+        - load_et_facthearingdays
+        - load_et_factmemberdays
+        - load_et_factopenclaims
+        - load_et_factpostponedhearings
+        - load_et_factrejectedclaims
+        - load_et_factservedclaims
+        - load_et_factsittingdays
+        - load_et_factsubmittedclaims
+        - load_sscs_dimcase
+        - load_sscs_dimconstituent
+        - load_sscs_dimconstituentbridge
+        - load_sscs_dimconstituentgroup
+        - load_sscs_dimdate
+        - load_sscs_dimhearing
+        - load_sscs_dimoutcome
+        - load_sscs_dimsession
+        - load_sscs_dimstate
+        - load_sscs_dimvenue
+        - load_sscs_factcaseoutcomeevents
+        - load_sscs_factcaseoutcomes
+        - load_sscs_factcasestates
+        - load_sscs_factdisposals
+        - load_sscs_facthearings
+        - load_sscs_factprehearingpostponements
+        - load_sscs_factsessions
+      outlets:
+        - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/complete"
+
   is_paused_upon_creation: true
 iam:
   athena: write
   glue: true
   s3_read_only:
-    - mojap-land-dev/hmcts/derived-tribunals/*
+    - mojap-land-dev/hmcts/derived-tribunals/snapshots/*
   s3_read_write:
     - mojap-processed/domain__hmcts/env__dev/*
 maintainers:
   - DanJ-MOJ
-  - Andy-Cook
   - AntonyJScott
 tags:
   business_unit: Central Digital

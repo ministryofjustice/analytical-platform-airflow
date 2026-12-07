@@ -1,7 +1,8 @@
 ---
 dag:
   repository: moj-analytical-services/laa-search-index-airflow-search
-  tag: v0.1.19
+  tag: v0.1.22-alpha
+  compute_profile: general-on-demand-4vcpu-16gb
   schedule: "*/15 9-16 * * 1-5"
   max_active_runs: 1
   catchup: false
@@ -24,12 +25,12 @@ iam:
     - arn:aws:kms:eu-west-2:593291632749:key/c0f20b2d-7b3e-4a60-9c04-2fb3befe6a3f
 
 maintainers:
-  - nina-knowles-justice
   - dami-moj
   - jh-justice-dev
   - jfjb-justice
   - JamesS-MoJ
   - sathyareddy-justice
+  - mo-justice
 
 secrets:
   - splink-bucket

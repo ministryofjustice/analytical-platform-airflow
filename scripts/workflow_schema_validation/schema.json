@@ -60,6 +60,7 @@
       "end_date": { "type": "string", "required": false },
       "is_paused_upon_creation": { "type": "boolean", "required": false },
       "max_active_runs": { "type": "integer", "required": false },
+      "max_active_tasks": { "type": "integer", "required": false },
       "retries": { "type": "integer", "required": false },
       "retry_delay": { "type": "integer", "required": false },
       "schedule": { "type": ["string", "dict"], "required": false },
@@ -126,6 +127,10 @@
             "hmcts_sdp_networking": { "type": "boolean", "required": false },
             "env_vars": {
               "type": "dict",
+              "required": false
+            },
+            "empty_operator": {
+              "type": "boolean",
               "required": false
             },
             "dependencies": {

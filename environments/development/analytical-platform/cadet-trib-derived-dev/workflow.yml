@@ -1,7 +1,9 @@
----
 dag:
+  schedule:
+    datasets:
+      - "s3://hmcts/datasets/dev/derived-tribunals/modal-load/complete"
   repository: ministryofjustice/analytical-platform-airflow-cadet-deployer
-  tag: 1.5.12
+  tag: 1.5.16
   compute_profile: general-on-demand-16vcpu-64gb
   catchup: false
   is_paused_upon_creation: true
@@ -16,17 +18,27 @@ dag:
     MODE: build
     THREAD_COUNT: 10
   tasks:
-    compile_et:
+    build_et:
       compute_profile: general-on-demand-4vcpu-16gb
       env_vars:
         MODE: build
         DBT_SELECT_CRITERIA: path:models/tribunals/et_derived
-    compile_sscs:
+    build_sscs:
       compute_profile: general-on-demand-4vcpu-16gb
       env_vars:
         MODE: build
         DBT_SELECT_CRITERIA: path:models/tribunals/sscs_derived
+
+    complete:
+      empty_operator: true
+      dependencies:
+        - build_et
+        - build_sscs
+      outlets:
+        - "s3://hmcts/datasets/dev/derived-tribunals/cadet/derived-complete"
+
 maintainers:
+  - DanJ-MOJ
   - AntonyJScott
 tags:
   business_unit: Central Digital

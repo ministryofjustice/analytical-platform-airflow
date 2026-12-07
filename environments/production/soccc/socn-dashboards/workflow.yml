@@ -1,6 +1,12 @@
 dag:
   repository: moj-analytical-services/airflow-hmpps-socn-dashboards
-  tag: v1.0.8
+  tag: v1.0.17
+
+  env_vars:
+    SOCN_SHAREPOINT_DOMAIN: justiceuk.sharepoint.com
+    SOCN_SHAREPOINT_SITE: Joint-SOC-Hub
+    SOCN_SHAREPOINT_LIBRARY: Documents
+    SOCN_SHAREPOINT_FOLDER: Data/SOC Dashboards/Datasets
 
   compute_profile: general-on-demand-8vcpu-32gb
 
@@ -12,7 +18,7 @@ dag:
 
   retries: 3
   retry_delay: 300
-  schedule: "0 7 * * *"
+  schedule: "0 6 * * *"
 
   tasks:
     step_01_extract_parquet:
@@ -124,6 +130,11 @@ dag:
         STEP: "22_fno_enrichment"
       dependencies: [step_21_crime_ops_cohort]
 
+    step_23_publish_sharepoint:
+      env_vars:
+        STEP: "23_publish_sharepoint"
+      dependencies: [step_22_fno_enrichment]
+
 notifications:
   slack_channel: niu-soc-dashboards
 
@@ -158,6 +169,11 @@ iam:
 
     # Manage Offences
     - alpha-mojap-ccde/manage_offences/*
+
+secrets:
+  - azure-tenant-id
+  - azure-client-id
+  - azure-client-secret
 
 maintainers:
   - DavePassey

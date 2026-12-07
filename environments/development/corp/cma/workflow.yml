@@ -1,0 +1,42 @@
+---
+dag:
+  repository: ministryofjustice/generic-api-extractor
+  tag: v0.0.2
+  schedule: "0 6 * * *"
+  env_vars:
+    AWS_DEFAULT_REGION: "eu-west-1"
+    CMA_ENV: "uat"
+    environment: "dev"
+    PROJECT_NAME: "cma"
+    WORKFLOW_NAME: "loginAndFetchCasesWorkflow"
+    OUTPUT_PATH: "s3://analytical-platform-airflow-testing/corporate/cma/output.json"
+    CMA_GRANT_TYPE: "password"
+  tasks:
+    extract-mi:
+      env_vars:
+        SOURCE_NAME: "mi"
+        CLIENTS: "MoJ,CO"
+        WORKFLOW_INPUTS: "{\\\"SOURCE_NAME\\\": \\\"mi\\\", \\\"clients\\\": [\\\"MoJ\\\", \\\"CO\\\"]}"
+
+secrets:
+  - cma-username
+  - cma-password
+  - cma-client-id
+  - cma-captcha-id
+  - cma-captcha-code
+
+iam:
+  athena: write
+  s3_read_write:
+    - analytical-platform-airflow-testing/corporate/cma/*
+
+notifications:
+  slack_channel: dmet-corp-notifications
+
+maintainers:
+  - jnayak-moj1
+  - ltd-pa
+
+tags:
+  business_unit: Central Digital
+  owner: jyotiranjan.nayak1@justice.gov.uk
