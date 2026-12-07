@@ -1,7 +1,7 @@
 ---
 dag:
   repository: ministryofjustice/analytical-platform-airflow-cadet-deployer
-  tag: 1.5.13-pre
+  tag: 1.5.17
   compute_profile: general-on-demand-8vcpu-32gb
   schedule: "0 5 * * MON-FRI"
   start_date: "2026-06-18"
@@ -16,7 +16,7 @@ dag:
     MODE: build
     AWS_DEFAULT_REGION: eu-west-2
     DBT_PROFILE: dpr
-    BRANCH: airflow-dag-trigger-db
+    BRANCH: update-export-run-artifacts
     ENFORCE_LAKE_FORMATION: true
     RUN_SOURCE_FRESHNESS: true
     FULL_REFRESH: true
@@ -27,7 +27,6 @@ dag:
       compute_profile: general-on-demand-1vcpu-4gb
       env_vars:
         IS_DATASET_CHECK: true
-        DATASET_TARGET: prison.curated_prisons_history_mix
       dependencies: [table_deploy]
       outlets:
         - "s3://hmpps_digital_prisons_reporting_tables/dev/dpr-daily/"
