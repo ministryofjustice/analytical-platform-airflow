@@ -7,6 +7,7 @@ dag:
   start_date: "2026-11-30"
   catchup: false
   env_vars:
+    BRANCH: laa-seed-kms
     DEPLOY_ENV: test
     DBT_PROJECT: data_factory_laa_tables
     S3_BUCKET: laa-data-factory-derived-766696030771-eu-west-2-an
