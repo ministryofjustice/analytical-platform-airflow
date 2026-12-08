@@ -29,22 +29,22 @@ dag:
       outlets:
         - "s3://dpr-structured-historical-production/data/prod/curated"
 
-    #derived_table_deploy:
-    #  compute_profile: general-on-demand-8vcpu-32gb
-    #  env_vars:
-    #    DBT_SELECT_CRITERIA: tag:ppud_derived
-    #    ENFORCE_LAKE_FORMATION: true
-    #    WORKFLOW_NAME: deploy-derived-probation-data-tables
-    #  dependencies: [curated_table_deploy]
+    derived_table_deploy:
+      compute_profile: general-on-demand-8vcpu-32gb
+      env_vars:
+        DBT_SELECT_CRITERIA: tag:ppud_derived
+        ENFORCE_LAKE_FORMATION: true
+        WORKFLOW_NAME: deploy-derived-probation-data-tables
+      dependencies: [curated_check_run_results]
 
-    #derived_check_run_results:
-    #  compute_profile: general-on-demand-1vcpu-4gb
-    #  env_vars:
-    #    IS_DATASET_CHECK: true
-    #    WORKFLOW_NAME: deploy-derived-probation-data-tables
-    #  dependencies: [derived_table_deploy]
-    #  outlets:
-    #    - "s3://dpr-structured-historical-production/data/prod/derived"
+    derived_check_run_results:
+      compute_profile: general-on-demand-1vcpu-4gb
+      env_vars:
+        IS_DATASET_CHECK: true
+        WORKFLOW_NAME: deploy-derived-probation-data-tables
+      dependencies: [derived_table_deploy]
+      outlets:
+        - "s3://dpr-structured-historical-production/data/prod/derived"
 
 secrets:
   - github-key
