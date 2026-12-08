@@ -1,39 +1,36 @@
 ---
 dag:
   repository: moj-analytical-services/laa-search-index-airflow-s3-ops
-  tag: v0.2.6-alpha
+  tag: v0.2.10
   retries: 1
   max_active_runs: 1
   catchup: false
 
   env_vars:
-    AWS_REGION: "eu-west-2"
-    LOG_LEVEL: "INFO"
+    AWS_REGION: eu-west-2
+    LOG_LEVEL: INFO
 
   tasks:
-    exists-splink:
+    exists:
       env_vars:
-        MODE: "exists"
-        S3_PATH_FROM: "source"
+        MODE: exists
 
-    copy-splink:
-      dependencies: [exists-splink]
+    copy:
+      dependencies: [exists]
       env_vars:
-        MODE: "copy"
+        MODE: copy
 
-    verify-splink:
-      dependencies: [copy-splink]
+    verify:
+      dependencies: [copy]
       env_vars:
-        MODE: "exists"
-        S3_PATH_FROM: "destination"
+        MODE: verify
 
 iam:
   s3_read_only:
     - mojap-data-production-datasync-laa-ingress-production/*
-
   s3_read_write:
     - laa-splink-search-s3/*
-
+    - laa-splink-source-s3/*
   kms:
     - arn:aws:kms:eu-west-2:593291632749:key/fe4674f4-52dc-4b73-a7c5-259c282742ba
     - arn:aws:kms:eu-west-2:593291632749:key/e22c7aa4-4469-4c69-a7ee-0708201c51c9
@@ -42,10 +39,12 @@ maintainers:
   - dami-moj
 
 secrets:
+  - source-type
   - source-bucket
   - source-key
   - destination-bucket
   - destination-key
+  - destination-uuid
   - sse-kms-keyid
 
 notifications:
