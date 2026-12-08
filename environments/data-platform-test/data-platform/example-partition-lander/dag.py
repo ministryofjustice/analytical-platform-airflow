@@ -31,6 +31,7 @@ with DAG(
         "first_hour": 0,
         "last_hour": 23,
         "skip": "",
+        "bump": 0,
     },
     tags=["example", "asset", "partition"],
 ) as dag:
@@ -52,5 +53,6 @@ with DAG(
             "FIRST_HOUR": "{{ params.first_hour }}",
             "LAST_HOUR": "{{ params.last_hour }}",
             "SKIP": "{{ params.skip }}",
+            "BUMP": "{{ params.bump }}",
         },
     )
