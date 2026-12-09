@@ -1,7 +1,7 @@
 ---
 dag:
   repository: ministryofjustice/airflow-corporate-load
-  tag: v0.0.2
+  tag: v0.0.3
   schedule: "45 */6 * * *"
   is_paused_upon_creation: true
   env_vars:
