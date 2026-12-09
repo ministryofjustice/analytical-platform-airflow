@@ -1,0 +1,55 @@
+---
+dag:
+  repository: moj-analytical-services/airflow-report-extractor
+  tag: v1.18.1
+  schedule: "0 19 * * 3"
+  is_paused_upon_creation: true
+  retries: 2
+  retry_delay: 600
+  catchup: false
+  max_active_runs: 1
+  compute_profile: general-on-demand-4vcpu-16gb
+  env_vars:
+    REPORT_APP: "myLearning"
+    REPORT_RUN_MODE: "run"
+  tasks:
+    extract-mylearning__report_id_422:
+      env_vars:
+        REPORT_NAME: "reports/MyLearning/report_id_422.yaml"
+    extract-mylearning__report_id_438:
+      env_vars:
+        REPORT_NAME: "reports/MyLearning/report_id_438.yaml"
+      dependencies: [extract-mylearning__report_id_422]
+    extract-mylearning__report_id_284:
+      env_vars:
+        REPORT_NAME: "reports/MyLearning/report_id_284_starts_with.yaml"
+      dependencies: [extract-mylearning__report_id_438]
+    extract-mylearning__report_id_125:
+      env_vars:
+        REPORT_NAME: "reports/MyLearning/report_id_125.yaml"
+      dependencies: [extract-mylearning__report_id_284]
+
+iam:
+  s3_read_write:
+    - mojap-land/corporate/mylearning/*
+
+secrets:
+  - mylearningusername
+  - mylearningpassword
+
+notifications:
+  slack_channel: dmet-corp-notifications
+
+  emails:
+    - Laurence.Droy@justice.gov.uk
+    - jude.dedzo@justice.gov.uk
+    - Benjamin.Finucane@justice.gov.uk
+
+maintainers:
+  - ltd-pa
+  - benjamin-finucane
+  - dedzo
+
+tags:
+  business_unit: Central Digital
+  owner: Laurence.Droy@justice.gov.uk
