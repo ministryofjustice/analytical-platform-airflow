@@ -1,6 +1,6 @@
 ---
 dag:
-  repository: moj-analytical-services/airflow-corporate-load
+  repository: ministryofjustice/airflow-corporate-load
   tag: v0.0.1
   schedule: "45 */6 * * *"
   is_paused_upon_creation: true
