@@ -6,6 +6,8 @@ dag:
   is_paused_upon_creation: true
   retries: 2
   retry_delay: 600
+  catchup: false
+  max_active_runs: 1
   compute_profile: general-on-demand-4vcpu-16gb
   env_vars:
     REPORT_APP: "myLearning"
