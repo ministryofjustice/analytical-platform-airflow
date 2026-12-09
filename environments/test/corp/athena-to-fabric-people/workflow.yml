@@ -1,7 +1,7 @@
 ---
 dag:
   repository: ministryofjustice/replicate-athena-to-fabric
-  tag: v2.0.2-test
+  tag: v2.0.3-test
   is_paused_upon_creation: true
   retries: 0
   catchup: false
@@ -21,7 +21,7 @@ secrets:
   - azure-client-id
   - azure-tenant-id
   - azure-client-secret
-  - fabric-lakehouse-endpoint
+  - lakehouse-endpoint
 
 notifications:
   slack_channel: dmet-corp-notifications
