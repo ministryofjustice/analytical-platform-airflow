@@ -19,12 +19,12 @@ iam:
     - alpha-search-legal-aid-audit/*
 
 maintainers:
-  - nina-knowles-justice
   - dami-moj
   - jh-justice-dev
   - jfjb-justice
   - JamesS-MoJ
   - sathyareddy-justice
+  - mo-justice
 
 secrets:
   - splink-bucket
