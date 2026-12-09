@@ -1,7 +1,7 @@
 ---
 dag:
-  repository: [X]/replicate-athena-to-fabric
-  tag: [X]/
+  repository: ministryofjustice/replicate-athena-to-fabric
+  tag: v2.0.2-test
   is_paused_upon_creation: true
   retries: 0
   catchup: false
@@ -15,7 +15,7 @@ dag:
 
 iam:
   s3_read_write:
-    - [X]/
+    - alpha-everyone/dlt-evaluation-scaling/*
 
 secrets:
   - azure_client_id
