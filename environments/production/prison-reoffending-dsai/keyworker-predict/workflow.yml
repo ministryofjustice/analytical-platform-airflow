@@ -1,10 +1,10 @@
 dag:
   repository: moj-analytical-services/airflow-keyworker-casenotes-prediction
-  tag: v4.1.2
+  tag: v4.1.3
   env_vars:
     ENVIRONMENT: "prod"
   catchup: true
-  schedule: "0 12 8 * *"
+  schedule: "0 12 9 * *"
   start_date: "2025-05-08"
   tasks:
     task:
