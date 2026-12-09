@@ -1,7 +1,7 @@
 ---
 dag:
   repository: ministryofjustice/finance_moj_loader
-  tag: v1.0.0
+  tag: v1.0.1
   catchup: false
   max_active_runs: 1
   retries: 0
