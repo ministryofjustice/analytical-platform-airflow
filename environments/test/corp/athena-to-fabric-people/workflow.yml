@@ -18,10 +18,10 @@ iam:
     - alpha-everyone/dlt-evaluation-scaling/*
 
 secrets:
-  - azure_client_id
-  - azure_tenant_id
-  - azure_client_secret
-  - fabric_lakehouse_endpoint
+  - azure-client-id
+  - azure-tenant-id
+  - azure-client-secret
+  - fabric-lakehouse-endpoint
 
 notifications:
   slack_channel: dmet-corp-notifications
