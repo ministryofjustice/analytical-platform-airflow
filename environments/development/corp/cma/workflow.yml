@@ -1,22 +1,20 @@
 ---
 dag:
   repository: ministryofjustice/generic-api-extractor
-  tag: v0.0.2
+  tag: v0.0.6
   schedule: "0 6 * * *"
   env_vars:
     AWS_DEFAULT_REGION: "eu-west-1"
-    CMA_ENV: "uat"
     environment: "dev"
     PROJECT_NAME: "cma"
-    WORKFLOW_NAME: "loginAndFetchCasesWorkflow"
-    OUTPUT_PATH: "s3://analytical-platform-airflow-testing/corporate/cma/output.json"
-    CMA_GRANT_TYPE: "password"
+    WORKFLOW_NAME: "fetchDatasource"
+    OUTPUT_DESTINATION: "s3://analytical-platform-airflow-testing/corporate/cma/output.json"
   tasks:
     extract-mi:
       env_vars:
         SOURCE_NAME: "mi"
         CLIENTS: "MoJ,CO"
-        WORKFLOW_INPUTS: "{\\\"SOURCE_NAME\\\": \\\"mi\\\", \\\"clients\\\": [\\\"MoJ\\\", \\\"CO\\\"]}"
+        WORKFLOW_INPUT_SOURCE: "script:python3 pipelines/cma/build_datasource_inputs.py"
 
 secrets:
   - cma-username
