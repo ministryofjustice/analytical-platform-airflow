@@ -8,7 +8,9 @@ dag:
     DBT_PROFILE_WORKGROUP: dbt-daily
     DBT_PROJECT: mojap_derived_tables
     WORKFLOW_NAME: deploy-prod-targeted
-    DBT_SELECT_CRITERIA: # this should be whatever would follow the --select tag.
+    # DBT_SELECT_CRITERIA should be whatever 
+    # would follow the --select tag.
+    DBT_SELECT_CRITERIA:
     BRANCH: main
     MODE: build
   tasks:
