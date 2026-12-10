@@ -39,6 +39,8 @@ jobs:
       - name: Set Up Terraform
         id: install_terraform
         uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.3
 
       - name: Configure AWS Credentials
         id: configure_aws_credentials
@@ -51,7 +53,7 @@ jobs:
         id: initialise_terraform
         shell: bash
         run: |
-          terraform init -upgrade -input=false
+          terraform init -input=false
 
       - name: Terraform Workspace
         id: terraform_workspace
