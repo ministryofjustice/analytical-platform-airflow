@@ -1,0 +1,45 @@
+---
+dag:
+  repository: ministryofjustice/replicate-athena-to-fabric
+  tag: v2.0.3-test
+  is_paused_upon_creation: true
+  retries: 0
+  catchup: false
+  max_active_runs: 1
+  schedule: "0 7 * * 1-5"
+  compute_profile: general-on-demand-2vcpu-8gb
+  tasks:
+    test-hmlr-public:
+      env_vars:
+        PIPELINE_NAME: "test_hmlr_public"
+    people-metrics-derived:
+      env_vars:
+        PIPELINE_NAME: "people_metrics_derived"
+      dependencies: [test-hmlr-public]
+
+iam:
+  athena: read
+  glue: true
+  s3_read_write:
+    - alpha-everyone/dlt-evaluation-scaling/*
+    - mojap-derived-tables/prod/models/domain_name=people/database_name=people_metrics_derived/*
+
+secrets:
+  - azure-client-id
+  - azure-tenant-id
+  - azure-client-secret
+  - lakehouse-endpoint
+
+notifications:
+  slack_channel: dmet-corp-notifications
+  emails:
+    - Laurence.Droy@justice.gov.uk
+    - Benjamin.Finucane@justice.gov.uk
+
+maintainers:
+  - ltd-pa
+  - benjamin-finucane
+
+tags:
+  business_unit: Central Digital
+  owner: Laurence.Droy@justice.gov.uk
