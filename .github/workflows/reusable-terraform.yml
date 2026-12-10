@@ -53,7 +53,7 @@ jobs:
         id: initialise_terraform
         shell: bash
         run: |
-          terraform init -upgrade -input=false
+          terraform init -input=false
 
       - name: Terraform Workspace
         id: terraform_workspace
