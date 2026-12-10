@@ -12,12 +12,17 @@ dag:
     test-hmlr-public:
       env_vars:
         PIPELINE_NAME: "test_hmlr_public"
+    people-metrics-derived:
+      env_vars:
+        PIPELINE_NAME: "people_metrics_derived"
+      dependencies: [test-hmlr-public]
 
 iam:
   athena: read
   glue: true
   s3_read_write:
     - alpha-everyone/dlt-evaluation-scaling/*
+    - mojap-derived-tables/prod/models/domain_name=people/database_name=people_metrics_derived/*
 
 secrets:
   - azure-client-id
