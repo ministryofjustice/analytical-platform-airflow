@@ -1,7 +1,7 @@
 ---
 dag:
-  repository: moj-analytical-services/moj-data-loader
-  tag: v2.2.5
+  repository: ministryofjustice/airflow-corporate-load
+  tag: v0.0.4
   schedule: "0 13 * * *"
   is_paused_upon_creation: true
   env_vars:
