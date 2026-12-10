@@ -1,7 +1,7 @@
 ---
 dag:
   repository: moj-analytical-services/airflow-cf-misconduct
-  tag: v10
+  tag: v13
   catchup: false
   schedule: "0 20 9 * *"
   tasks:
@@ -23,17 +23,17 @@ iam:
     - mojap-derived-tables/dev/models/domain_name=people/database_name=counter_fraud_misconduct*
 
 maintainers:
-  - jhenfrancis
   - sheilz81
-  - maxblum31
+  - rorytp
+  - adityadsgit
 
 notifications:
   emails:
-    - jhenielle.francis@justice.gov.uk
     - sheila.ladva@justice.gov.uk
-    - max.blum@justice.gov.uk
+    - rory.thomas@justice.gov.uk
+    - aditya.upmanyu@justice.gov.uk
   slack_channel: cf-misconduct-notifications
 
 tags:
   business_unit: HQ
-  owner: jhenielle.francis@justice.gov.uk
+  owner: sheila.ladva@justice.gov.uk
