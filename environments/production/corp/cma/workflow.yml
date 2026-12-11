@@ -1,7 +1,7 @@
 ---
 dag:
   repository: ministryofjustice/generic-api-extractor
-  tag: v0.0.6
+  tag: v0.0.7
   schedule: "0 6 * * *"
   env_vars:
     AWS_DEFAULT_REGION: "eu-west-1"
