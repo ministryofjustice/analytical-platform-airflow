@@ -484,6 +484,7 @@ dag:
 
 iam:
   athena: write
+  lake_formation: true
   s3_read_only:
     - alpha-mojap-curated-mags/*
     - alpha-mojap-curated-xhibit/*
