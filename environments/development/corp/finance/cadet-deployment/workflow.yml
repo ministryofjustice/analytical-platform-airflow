@@ -33,7 +33,7 @@ iam:
     - mojap-athena-query-dump/*
 
 notifications:
-  slack_channel: 
+  slack_channel: finance-cadt-deployment
 
 tags:
   business_unit: Central Digital
