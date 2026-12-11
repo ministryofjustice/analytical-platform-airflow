@@ -1,7 +1,7 @@
 ---
 dag:
   repository: moj-analytical-services/laa-search-index-airflow-s3-ops
-  tag: v0.3.5
+  tag: v1.0.1
   retries: 1
   max_active_runs: 1
   catchup: false
@@ -12,15 +12,18 @@ dag:
 
   tasks:
     exists:
+      compute_profile: general-spot-1vcpu-4gb
       env_vars:
         MODE: exists
 
     copy:
+      compute_profile: general-spot-2vcpu-8gb
       dependencies: [exists]
       env_vars:
-        MODE: copy
+        MODE: copy-folder-force
 
     verify:
+      compute_profile: general-spot-1vcpu-4gb
       dependencies: [copy]
       env_vars:
         MODE: verify
