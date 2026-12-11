@@ -10,7 +10,7 @@ dag:
     DBT_PROJECT: mojap_derived_tables
     WORKFLOW_NAME: deploy-finance
     DBT_SELECT_CRITERIA: tag:finance
-    THREAD_COUNT: 100
+    THREAD_COUNT: 50
     BRANCH: main
     MODE: build
     AWS_DEFAULT_REGION: eu-west-1
