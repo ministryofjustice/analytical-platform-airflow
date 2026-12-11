@@ -1,6 +1,6 @@
 dag:
   repository: moj-analytical-services/sa26-dashboard-analysis
-  tag: v0-130
+  tag: v0-133
   catchup: false
   compute_profile: general-on-demand-4vcpu-16gb
   depends_on_past: false
@@ -36,6 +36,7 @@ iam:
     - mojap-derived-tables/seeds/lookup_court_disposals_v2/moj_disposal_codes/*
     - alpha-sentencing-pub/*
     - alpha-pris-shared/*
+    - alpha-ppas-wfp/Data/WFP-historic/NPS/*
 
   s3_read_write:
     - alpha-sa26-monitoring/*
