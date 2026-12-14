@@ -362,6 +362,7 @@ dag:
       dependencies: [edge_generation_xjs]
 
 iam:
+  lake_formation: true
   athena: write
   s3_read_only:
     - alpha-mojap-curated-mags/*
