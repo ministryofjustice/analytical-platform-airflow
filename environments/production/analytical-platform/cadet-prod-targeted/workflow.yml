@@ -15,7 +15,7 @@ dag:
     MODE: build
   tasks:
     table_deploy:
-      compute_profile: general-on-demand-1vcpu-4gb
+      compute_profile: general-on-demand-2vcpu-8gb
     check_run_results:
       compute_profile: general-on-demand-1vcpu-4gb
       env_vars:
