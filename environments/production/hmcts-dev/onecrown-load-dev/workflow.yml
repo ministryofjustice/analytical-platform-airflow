@@ -1,7 +1,7 @@
 ---
 dag:
   repository: moj-analytical-services/airflow-hmcts-modal
-  tag: v1.0.2
+  tag: v1.0.3
   start_date: "2026-09-21"
   is_paused_upon_creation: true
   env_vars:
@@ -50,6 +50,7 @@ dag:
     common_platform_dim__dim_courtrooms_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__dim_courtrooms"
+        MODAL_FULL_REFRESH: "true"
     common_platform_dim__dim_courts_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__dim_courts"
@@ -157,6 +158,7 @@ dag:
     common_platform_int__appeal_defendants_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__appeal_defendants"
+        MODAL_FULL_REFRESH: "true"
     common_platform_int__apply_court_lookup_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__apply_court_lookup"
@@ -268,6 +270,7 @@ dag:
     common_platform_int__crown_court_appeal_results_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__crown_court_appeal_results"
+        MODAL_FULL_REFRESH: "true"
     common_platform_int__crown_court_appeals_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__crown_court_appeals"
@@ -478,6 +481,7 @@ dag:
     common_platform_int__oucode_geographical_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__oucode_geographical"
+        MODAL_FULL_REFRESH: "true"
     common_platform_int__plea_verdict_mapped_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__plea_verdict_mapped"
