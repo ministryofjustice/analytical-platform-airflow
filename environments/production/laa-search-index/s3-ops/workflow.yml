@@ -1,22 +1,31 @@
 ---
 dag:
   repository: moj-analytical-services/laa-search-index-airflow-s3-ops
-  tag: v1.1.0
-  retries: 0
+  tag: v1.1.1
+  retries: 1
   max_active_runs: 1
   catchup: false
   env_vars:
     AWS_REGION: eu-west-2
     LOG_LEVEL: INFO
+
   tasks:
-    put:
+    exists:
       compute_profile: general-spot-1vcpu-4gb
       env_vars:
-        MODE: put
-    source_read_probe:
-      compute_profile: general-spot-1vcpu-4gb
+        MODE: exists
+
+    copy:
+      compute_profile: general-on-demand-2vcpu-8gb
+      dependencies: [exists]
       env_vars:
-        MODE: source-read-probe
+        MODE: copy-folder-force
+
+    verify:
+      compute_profile: general-spot-1vcpu-4gb
+      dependencies: [copy]
+      env_vars:
+        MODE: verify
 
 iam:
   s3_read_only:
