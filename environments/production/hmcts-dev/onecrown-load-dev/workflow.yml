@@ -1,7 +1,7 @@
 ---
 dag:
   repository: moj-analytical-services/airflow-hmcts-modal
-  tag: v1.0.3
+  tag: v1.0.4
   start_date: "2026-09-21"
   is_paused_upon_creation: true
   env_vars:
@@ -43,21 +43,18 @@ dag:
     common_platform_dim__dim_cases_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__dim_cases"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_dim__dim_courthouses_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__dim_courthouses"
     common_platform_dim__dim_courtrooms_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__dim_courtrooms"
-        MODAL_FULL_REFRESH: "true"
     common_platform_dim__dim_courts_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__dim_courts"
     common_platform_dim__dim_defendants_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__dim_defendants"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_dim__dim_defendants_on_case_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__dim_defendants_on_case"
@@ -67,35 +64,30 @@ dag:
     common_platform_dim__dim_offences_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__dim_offences"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_dim__dim_oucode_geographical_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__dim_oucode_geographical"
     common_platform_dim__dim_results_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__dim_results"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_dim__dim_sjp_decision_types_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__dim_sjp_decision_types"
     common_platform_dim__dim_sub_cases_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__dim_sub_cases"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_dim__dim_trial_effectiveness_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__dim_trial_effectiveness"
     common_platform_dim__fct_case_activity_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__fct_case_activity"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_dim__fct_case_defendant_court_transfers_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__fct_case_defendant_court_transfers"
     common_platform_dim__fct_crown_court_defendant_bench_warrants_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__fct_crown_court_defendant_bench_warrants"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_dim__fct_crown_court_disposals_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__fct_crown_court_disposals"
@@ -117,11 +109,9 @@ dag:
     common_platform_dim__fct_defendant_bench_warrants_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__fct_defendant_bench_warrants"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_dim__fct_defendant_on_case_activity_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__fct_defendant_on_case_activity"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_dim__fct_hearing_durations_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_dim__fct_hearing_durations"
@@ -158,7 +148,6 @@ dag:
     common_platform_int__appeal_defendants_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__appeal_defendants"
-        MODAL_FULL_REFRESH: "true"
     common_platform_int__apply_court_lookup_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__apply_court_lookup"
@@ -168,22 +157,18 @@ dag:
     common_platform_int__bench_warrants_attended_hearings_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__bench_warrants_attended_hearings"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_int__bench_warrants_executed_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__bench_warrants_executed"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_int__bench_warrants_hearings_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__bench_warrants_hearings"
     common_platform_int__bench_warrants_issued_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__bench_warrants_issued"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_int__bench_warrants_withdrawn_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__bench_warrants_withdrawn"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_int__calculate_active_hearing_duration_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__calculate_active_hearing_duration"
@@ -205,7 +190,6 @@ dag:
     common_platform_int__calculate_result_rank_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__calculate_result_rank"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_int__case_bench_warrants_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__case_bench_warrants"
@@ -254,7 +238,6 @@ dag:
     common_platform_int__case_type_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__case_type"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_int__combine_defendant_trial_statuses_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__combine_defendant_trial_statuses"
@@ -270,7 +253,6 @@ dag:
     common_platform_int__crown_court_appeal_results_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__crown_court_appeal_results"
-        MODAL_FULL_REFRESH: "true"
     common_platform_int__crown_court_appeals_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__crown_court_appeals"
@@ -289,11 +271,9 @@ dag:
     common_platform_int__defendant_bench_warrants_crown_only_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__defendant_bench_warrants_crown_only"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_int__defendant_bench_warrants_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__defendant_bench_warrants"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_int__defendant_case_type_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__defendant_case_type"
@@ -321,7 +301,6 @@ dag:
     common_platform_int__defendant_first_trial_hearing_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__defendant_first_trial_hearing"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_int__defendant_grounds_for_sending_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__defendant_grounds_for_sending"
@@ -337,7 +316,6 @@ dag:
     common_platform_int__defendant_hearings_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__defendant_hearings"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_int__defendant_longest_offence_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__defendant_longest_offence"
@@ -359,7 +337,6 @@ dag:
     common_platform_int__defendant_remand_status_spells_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__defendant_remand_status_spells"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_int__defendant_status_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__defendant_status"
@@ -393,7 +370,6 @@ dag:
     common_platform_int__hearing_to_hearing_remand_status_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__hearing_to_hearing_remand_status"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_int__hearing_types_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__hearing_types"
@@ -406,7 +382,6 @@ dag:
     common_platform_int__join_defendants_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__join_defendants"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_int__join_hearing_details_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__join_hearing_details"
@@ -416,7 +391,6 @@ dag:
     common_platform_int__join_offence_details_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__join_offence_details"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_int__join_sentence_amounts_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__join_sentence_amounts"
@@ -429,7 +403,6 @@ dag:
     common_platform_int__most_serious_offence_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__most_serious_offence"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_int__offence_case_type_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__offence_case_type"
@@ -442,15 +415,12 @@ dag:
     common_platform_int__offence_entered_in_error_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__offence_entered_in_error"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_int__offence_plea_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__offence_plea"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_int__offence_plea_mapped_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__offence_plea_mapped"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     common_platform_int__offence_referred_from_sjp_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__offence_referred_from_sjp"
@@ -481,7 +451,6 @@ dag:
     common_platform_int__oucode_geographical_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__oucode_geographical"
-        MODAL_FULL_REFRESH: "true"
     common_platform_int__plea_verdict_mapped_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_common_platform_int__plea_verdict_mapped"
@@ -580,7 +549,6 @@ dag:
     crown_court_dim__fct_defendant_bench_warrant_activity_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_crown_court_dim__fct_defendant_bench_warrant_activity"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     crown_court_dim__fct_defendant_timeliness_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_crown_court_dim__fct_defendant_timeliness"
@@ -629,7 +597,6 @@ dag:
     crown_court_int__combine_defendant_bench_warrant_facts_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_crown_court_int__combine_defendant_bench_warrant_facts"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     crown_court_int__combine_defendant_dimensions_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_crown_court_int__combine_defendant_dimensions"
@@ -972,7 +939,6 @@ dag:
     xhibit_dim__dim_trial_listings_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_xhibit_dim__dim_trial_listings"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     xhibit_dim__fct_case_activity_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_xhibit_dim__fct_case_activity"
@@ -1146,7 +1112,6 @@ dag:
     xhibit_int__defendant_remand_status_spells_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_xhibit_int__defendant_remand_status_spells"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     xhibit_int__defendant_status_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_xhibit_int__defendant_status"
@@ -1219,7 +1184,6 @@ dag:
     xhibit_int__hearing_to_hearing_remand_status_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_xhibit_int__hearing_to_hearing_remand_status"
-        MODAL_SCHEMA_CONTRACT: "evolve"
     xhibit_int__hearings_before_plea_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_xhibit_int__hearings_before_plea"
