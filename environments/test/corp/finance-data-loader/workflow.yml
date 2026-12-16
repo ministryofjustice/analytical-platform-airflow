@@ -1,7 +1,7 @@
 ---
 dag:
   repository: ministryofjustice/finance_moj_loader
-  tag: v1.0.3
+  tag: v1.0.4
   catchup: false
   max_active_runs: 1
   retries: 0
@@ -12,7 +12,6 @@ dag:
     MODAL_SCHEMA_CONTRACT: "evolve"
     MODAL_FULL_REFRESH: "true"
     MODAL_LOAD_LIMIT: "50"
-    MODAL_CONFIG_DIR: "pipelines"
     MODAL_DLT_DATA_DIR: "data_dir/"
     MODAL_DLT_PROJECT_DIR: "project_dir/"
 
