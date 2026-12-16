@@ -1,6 +1,6 @@
 dag:
   repository: moj-analytical-services/airflow-vio-summary
-  tag: v1.3.3
+  tag: v2.5.0
   env_vars:
     AIRFLOW_ENVIRONMENT: "DEVELOPMENT"
   outlets:
@@ -33,6 +33,7 @@ notifications:
 maintainers:
   - miller-william
   - lauratraceymoj
+  - vmohanram
 
 tags:
   business_unit: HMPPS
