@@ -1,6 +1,6 @@
 dag:
   repository: moj-analytical-services/data_linking
-  tag: v5.0.1.dev11
+  tag: v5.0.3.dev9
   retries: 1
   retry_delay: 150
   max_active_runs: 1
@@ -362,6 +362,7 @@ dag:
       dependencies: [edge_generation_xjs]
 
 iam:
+  lake_formation: true
   athena: write
   s3_read_only:
     - alpha-mojap-curated-mags/*

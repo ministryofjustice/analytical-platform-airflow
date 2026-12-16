@@ -1,9 +1,8 @@
 dag:
   repository: moj-analytical-services/airflow-create-a-pipeline
-  tag: v4.0.6
-  retries: 1
+  tag: v4.1.0-beta.84dda42
+  retries: 0
   retry_delay: 150
-  start_date: "2025-12-23"
   max_active_runs: 5
   env_vars:
     LOG_LEVEL: "INFO"
@@ -15,6 +14,8 @@ dag:
     CHUNK_SIZE: "1000000"
     DAG_INTERVAL_END: "{{ data_interval_end }}"
     PARTITION_COL: "extraction_date"
+    COERCE_ERRORS: "False"
+    MOVE_FAILED: "False"
 
   tasks:
     libra-load-addresses:

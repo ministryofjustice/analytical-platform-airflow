@@ -1,6 +1,6 @@
 dag:
   repository: moj-analytical-services/airflow_regime_dashboard_data
-  tag: v.0.6.0
+  tag: v1.0.0
   retries: 3
   retry_delay: 150
   schedule: "00 14 * * *"
@@ -9,11 +9,12 @@ dag:
 iam:
   athena: write
 
+  lake_formation: true
+
   s3_read_only:
     - alpha-safety-mi/prisons_ds/offender_location_extract/*
     - alpha-regime-dashboard/dashboard/*
     - hmpps-performance-hub-curated/data/database_name=hub_prison/table_name=prison_metric_outturns/*
-    - alpha-app-regime-dashboard/*
     - mojap-derived-tables/prod/models/domain_name=prison/database_name=nomis_ao/table_name=core/*
     - mojap-derived-tables/prod/models/domain_name=prison/database_name=nomis_ao/table_name=identifiers/*
     - mojap-derived-tables/prod/models/domain_name=prison/database_name=nomis_ao/table_name=sentences/*
@@ -23,13 +24,11 @@ iam:
     - mojap-derived-tables/prod/models/domain_name=prison/database_name=backup_nomis_ao/table_name=core/*
     - mojap-derived-tables/prod/models/domain_name=prison/database_name=backup_nomis_ao/table_name=identifiers/*
     - mojap-derived-tables/prod/models/domain_name=prison/database_name=backup_nomis_ao/table_name=sentences/*
-    - mojap-derived-tables/prod/models/domain_name=prison/database_name=nomis_dbt/*
-    - mojap-derived-tables/prod/models/domain_name=prison/database_name=nomis_sensitive/table_name=offenders_wap/*
+    - mojap-derived-tables/prod/models/domain_name=prison/database_name=nomis_sensitive/table_name=offender_course_attendances_wap/*
     - moj-reg-prod-curated/hmpps-performance-hub/data/database_name=hub_prison/table_name=prison_metric_outturns/*
 
   s3_read_write:
     - alpha-prison-performance-team/purposeful_activity/*
-    - alpha-prison-performance-team/healthcare/*
 
   s3_write_only:
     - mojap-hub-exports/prison_performance/*
