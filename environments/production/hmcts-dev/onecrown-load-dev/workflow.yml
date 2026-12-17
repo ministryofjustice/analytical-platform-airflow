@@ -1,7 +1,7 @@
 ---
 dag:
   repository: moj-analytical-services/airflow-hmcts-modal
-  tag: v1.0.4
+  tag: v1.0.5-beta.de303c4
   start_date: "2026-09-21"
   is_paused_upon_creation: true
   env_vars:
@@ -783,6 +783,7 @@ dag:
     stg_common_platform__sjp_session_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_stg_common_platform__sjp_session"
+        MODAL_FULL_REFRESH: "true"
     stg_xhibit__bw_history_load:
       env_vars:
         MODAL_PIPELINE_NAME: "sdp_stg_xhibit__bw_history"
