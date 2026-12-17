@@ -1,7 +1,7 @@
 ---
 dag:
   repository: ministryofjustice/replicate-athena-to-fabric
-  tag: v1.5.5
+  tag: v2.0.4
   catchup: false
   compute_profile: general-on-demand-2vcpu-8gb
   max_active_runs: 1
@@ -12,46 +12,46 @@ dag:
   tasks:
     central_dims:
       env_vars:
-        TABLES: "central"
+        PIPELINE_NAME: "central"
     cica_tables:
       env_vars:
-        TABLES: "cica"
+        PIPELINE_NAME: "cica"
     hmcts_tables:
       env_vars:
-        TABLES: "hmcts"
+        PIPELINE_NAME: "hmcts"
     hmcts_hyperion_metrics:
       env_vars:
-        TABLES: "hmcts_hyperion_metrics"
+        PIPELINE_NAME: "hmcts_hyperion_metrics"
     hmcts_hyperion_metrics_full:
       env_vars:
-        TABLES: "hmcts_hyperion_metrics_full"
+        PIPELINE_NAME: "hmcts_hyperion_metrics_full"
     hmpps_tables:
       env_vars:
-        TABLES: "hmpps"
+        PIPELINE_NAME: "hmpps"
     laa_tables:
       env_vars:
-        TABLES: "laa"
+        PIPELINE_NAME: "laa"
     moj_digital_tables:
       env_vars:
-        TABLES: "moj_digital"
+        PIPELINE_NAME: "moj_digital"
     moj_hq_tables:
       env_vars:
-        TABLES: "moj_hq"
+        PIPELINE_NAME: "moj_hq"
     opg_tables:
       env_vars:
-        TABLES: "opg"
+        PIPELINE_NAME: "opg"
     stg_tables:
       env_vars:
-        TABLES: "stg"
+        PIPELINE_NAME: "stg"
     reconciliation_tables:
       env_vars:
-        TABLES: "reconciliation"
+        PIPELINE_NAME: "reconciliation"
     reward_recognition_tables:
       env_vars:
-        TABLES: "reward_recognition"
+        PIPELINE_NAME: "reward_recognition"
     fte_tables:
       env_vars:
-        TABLES: "fte"
+        PIPELINE_NAME: "fte"
 
 iam:
   athena: write
@@ -63,7 +63,7 @@ secrets:
   - azure-client-id
   - azure-tenant-id
   - azure-client-secret
-  - fabric-warehouse-endpoint
+  - lakehouse-endpoint
 
 maintainers:
   - Csheldon155
