@@ -1,6 +1,6 @@
 dag:
   repository: moj-analytical-services/sa26-dashboard-analysis
-  tag: v0-138
+  tag: v0-139
   catchup: false
   compute_profile: general-on-demand-4vcpu-16gb
   depends_on_past: false
@@ -34,6 +34,7 @@ iam:
     - mojap-derived-tables/prod/models/domain_name=prison/database_name=nomis_sensitive/table_name=reference_codes_wap/*
     - mojap-derived-tables/seeds/imprisonment_statuses/*
     - mojap-derived-tables/seeds/lookup_court_disposals_v2/moj_disposal_codes/*
+    - mojap-derived-tables/seeds/lookup_criminal_courts/criminal_courts/*
     - alpha-sentencing-pub/*
     - alpha-pris-shared/*
     - alpha-ppas-wfp/Data/WFP-historic/NPS/*
