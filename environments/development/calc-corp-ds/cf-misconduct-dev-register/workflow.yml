@@ -1,7 +1,7 @@
 ---
 dag:
   repository: moj-analytical-services/airflow-cf-misconduct
-  tag: dev-5
+  tag: dev-6
   catchup: false
   tasks:
     register-approved-outputs:
@@ -24,9 +24,9 @@ iam:
     - mojap-derived-tables/dev/models/domain_name=people/database_name=counter_fraud_misconduct*
 
 maintainers:
-  - jhenfrancis
   - sheilz81
   - adityadsgit
+  - rorytp
 
 notifications:
   slack_channel: cf-misconduct-notifications-dev
