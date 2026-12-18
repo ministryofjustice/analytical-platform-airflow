@@ -1,6 +1,6 @@
 dag:
   repository: moj-analytical-services/bold_rr_pilot_families_llm_info_extraction
-  tag: demo-saajidh-maricar-moj-families-02
+  tag: demo-saajidh-maricar-moj-families-03
 
   env_vars:
     ENV_FOR_DYNACONF: dev
