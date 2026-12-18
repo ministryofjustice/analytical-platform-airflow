@@ -16,4 +16,4 @@ zizmor==1.33.1
 deepdiff==8.6.2
 pygithub==2.4.0
 pytest==8.3.3
-pytest-xdist==3.6.1
+pytest-xdist==3.9.0
