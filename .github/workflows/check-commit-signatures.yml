@@ -14,4 +14,4 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: ministryofjustice/analytical-platform-github-actions/.github/workflows/reusable-commit-signature-checker.yml@9b4bf99502d9691d9f38e4441e5eb7a34f5131a9 # v8.0.9
+    uses: ministryofjustice/analytical-platform-github-actions/.github/workflows/reusable-commit-signature-checker.yml@e93b9bf357b00d55d9c9a75bbec9a83da23036aa # v8.0.10
