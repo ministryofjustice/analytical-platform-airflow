@@ -2,6 +2,7 @@
 dag:
   repository: moj-analytical-services/airflow-avature-scraper
   tag: v0.0.30
+  compute_profile: general-on-demand-2vcpu-8gb
   env_vars:
     WR_WORKGROUP: airflow-prod-workgroup-corp
     ENVIRONMENT: prod
