@@ -147,7 +147,7 @@ iam:
 
   s3_read_only:
     # JustLink
-    - alpha-data-linking/v5/products/internal/*
+    - alpha-data-linking/v6/products/internal/*
 
     # Probation Datamarts
     - mojap-derived-tables/prod/models/domain_name=probation/database_name=probation_datamarts/*
