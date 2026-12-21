@@ -1,7 +1,7 @@
 ---
 dag:
   repository: moj-analytical-services/airflow-cjs-dashboard-data
-  tag: v21.0.1
+  tag: v21.0.2
   python_dag: true
 
 maintainers:
