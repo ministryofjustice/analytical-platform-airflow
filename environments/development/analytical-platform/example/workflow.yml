@@ -21,7 +21,6 @@ iam:
 
 maintainers:
   - jhpyke
-  - laurentb4
 
 secrets:
   - api-key
