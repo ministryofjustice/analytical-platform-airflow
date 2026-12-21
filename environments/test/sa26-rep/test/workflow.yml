@@ -38,6 +38,7 @@ iam:
     - alpha-sentencing-pub/*
     - alpha-pris-shared/*
     - alpha-ppas-wfp/Data/WFP-historic/NPS/*
+    - alpha-data-linking/*
 
   s3_read_write:
     - alpha-sa26-monitoring/*
