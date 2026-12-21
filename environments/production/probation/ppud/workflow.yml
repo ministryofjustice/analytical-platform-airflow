@@ -12,7 +12,6 @@ dag:
     MODE: build
     AWS_DEFAULT_REGION: eu-west-2
     DBT_PROFILE: dpr
-    BRANCH: optimize_counts_per_snapshot
 
   tasks:
     curated_table_deploy:
@@ -20,12 +19,14 @@ dag:
       env_vars:
         DBT_SELECT_CRITERIA: tag:ppud
         WORKFLOW_NAME: deploy-curated-probation-data-tables
+        BRANCH: optimize_counts_per_snapshot
 
     curated_check_run_results:
       compute_profile: general-on-demand-1vcpu-4gb
       env_vars:
         IS_DATASET_CHECK: true
         WORKFLOW_NAME: deploy-curated-probation-data-tables
+        BRANCH: optimize_counts_per_snapshot
       dependencies: [curated_table_deploy]
       outlets:
         - "s3://dpr-structured-historical-production/data/prod/curated"
