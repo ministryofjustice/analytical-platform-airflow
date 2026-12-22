@@ -18,6 +18,9 @@ iam:
   s3_read_only:
     - alpha-offender-sar/dps_case_notes/*/outputs/presidio_tagged/*
     - alpha-offender-sar/nomis_case_notes/*/outputs/presidio_tagged/*
+  # MLflow run artifacts are uploaded directly to S3 by the job.
+  s3_write_only:
+    - alpha-analytical-platform-mlflow-development/tracking/dedsai_calc__offender_sar_redaction_dev/*
 
 secrets:
   - mlflow-tracking-username
