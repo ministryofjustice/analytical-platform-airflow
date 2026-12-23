@@ -32,8 +32,8 @@ default_args = {
 dag = DAG(
   dag_id=f"{PROJECT}.{WORKFLOW}",
   default_args=default_args,
-  start_date=datetime(2026, 9, 18),
-  end_date=datetime(2026, 10, 25),
+  start_date=datetime(2026, 12, 21),
+  end_date=datetime(2027, 1, 22),
   schedule="*/30 9-17 * * 1-5",
 )
 
