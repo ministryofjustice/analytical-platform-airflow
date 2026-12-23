@@ -1,6 +1,6 @@
 dag:
   repository: moj-analytical-services/airflow_rotl_population
-  tag: v0.2.1
+  tag: v0.2.2
   retries: 3
   retry_delay: 150
   schedule: "0 14 4 * *"
