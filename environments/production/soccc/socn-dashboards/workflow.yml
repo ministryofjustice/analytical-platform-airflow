@@ -1,6 +1,6 @@
 dag:
   repository: moj-analytical-services/airflow-hmpps-socn-dashboards
-  tag: v1.0.19
+  tag: v1.0.21
 
   env_vars:
     SOCN_SHAREPOINT_DOMAIN: justiceuk.sharepoint.com
