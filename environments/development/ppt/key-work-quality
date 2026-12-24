@@ -1,0 +1,35 @@
+dag:
+  repository: moj-analytical-services/airflow_kw_session_quality_cu146zi
+  tag: v1.0.0
+  retries: 3
+  retry_delay: 150
+  schedule: "00 16 15 * *"
+  compute_profile: general-spot-4vcpu-16gb
+
+iam:
+  athena: write
+
+  lake_formation: true
+
+  s3_read_only:
+    - hmpps-performance-hub-curated/data/database_name=hub_prison/table_name=prison_metric_outturns/*
+    - moj-reg-prod-curated/hmpps-performance-hub/data/database_name=hub_prison/table_name=prison_metric_outturns/*
+    - alpha-keyworker-casenotes/live_launch/ppt_output/*
+
+  s3_read_write:
+    - alpha-kw-case-notes/*
+
+  s3_write_only:
+    - mojap-hub-exports/prison_performance/*
+
+maintainers:
+  - jamesdeason
+  - SullivanJ123
+
+notifications:
+  emails:
+    - custodialperformance.enquiries@justice.gov.uk
+
+tags:
+  business_unit: HQ
+  owner: custodialperformance.enquiries@justice.gov.uk
