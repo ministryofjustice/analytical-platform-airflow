@@ -1,6 +1,6 @@
 dag:
   repository: moj-analytical-services/airflow_kw_session_quality_cu146zi
-  tag: v1.0.0
+  tag: v1.0.1
   retries: 3
   retry_delay: 150
   schedule: "00 16 15 * *"
